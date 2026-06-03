@@ -1,0 +1,4 @@
+# Find nft_is_active calls without _next variant
+# CVE-2024-1085 pattern: using current gen instead of next gen
+# Pipe through: weggli 'nft_is_active(_, _)' | weggli -e 'nft_is_active_next(_, _)' --not
+nft_is_active(_, _)

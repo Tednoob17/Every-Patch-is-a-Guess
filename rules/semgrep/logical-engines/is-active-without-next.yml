@@ -1,0 +1,15 @@
+rules:
+  - id: logical-engine-is-active-without-next
+    patterns:
+      - pattern: nft_is_active($NET, $ELEM)
+      - pattern-not: nft_is_active_next($NET, $ELEM)
+    message: >
+      Using nft_is_active() instead of nft_is_active_next().
+      This function checks the current generation instead of the next,
+      which can cause deactivation decisions based on stale state.
+      This was the root cause of CVE-2024-1085.
+    severity: WARNING
+    languages: [c]
+    paths:
+      include:
+        - net/netfilter/

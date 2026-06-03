@@ -1,0 +1,16 @@
+rules:
+  - id: predictive-oracle-imprecise-offset
+    patterns:
+      - pattern: |
+          if (!$REG->precise) { return true; }
+      - pattern-inside: |
+          regsafe(...) { ... }
+    message: >
+      Verifier state pruning allows bypass when a register marked !precise
+      is used as a memory offset. CVE-2023-2163 exploited this gap between
+      precision tracking and bounds-sensitive use.
+    severity: WARNING
+    languages: [c]
+    paths:
+      include:
+        - kernel/bpf/

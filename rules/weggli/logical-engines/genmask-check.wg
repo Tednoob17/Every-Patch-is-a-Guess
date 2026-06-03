@@ -1,0 +1,2 @@
+# Find genmask/generation counter usage
+nft_is_active_next(_, _)

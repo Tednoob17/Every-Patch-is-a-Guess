@@ -1,0 +1,22 @@
+rules:
+  - id: concurrent-proxy-multiple-sqe-reads
+    patterns:
+      - pattern-either:
+          - pattern: |
+              $VAR1 = $SQE->$FIELD;
+              ...
+              $VAR2 = $SQE->$FIELD;
+          - pattern: |
+              $SQE->$FIELD ...
+              ...
+              $SQE->$FIELD
+    message: >
+      Multiple reads of the same SQE field in a single function.
+      Since SQE memory is shared with userspace, the value can change
+      between reads (TOCTOU). Snapshot the SQE into kernel-private memory
+      at the start of submission processing.
+    severity: WARNING
+    languages: [c]
+    paths:
+      include:
+        - io_uring/

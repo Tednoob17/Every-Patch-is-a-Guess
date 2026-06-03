@@ -1,0 +1,26 @@
+rules:
+  - id: predictive-oracle-scalar32-64bit-bounds
+    patterns:
+      - pattern-either:
+          - pattern: |
+              $SRC->smin_value
+          - pattern: |
+              $SRC->smax_value
+          - pattern: |
+              $SRC->umin_value
+          - pattern: |
+              $SRC->umax_value
+      - pattern-inside: |
+          scalar32_$OP(...) {
+            ...
+          }
+    message: >
+      scalar32_* function using 64-bit bound fields instead of 32-bit.
+      This was the root cause of CVE-2020-27194 (OR) and
+      CVE-2021-3490 (AND/XOR). 32-bit ALU operations must use
+      s32_min/max_value and u32_min/max_value for correct tracking.
+    severity: WARNING
+    languages: [c]
+    paths:
+      include:
+        - kernel/bpf/

@@ -1,0 +1,19 @@
+rules:
+  - id: concurrent-proxy-register-unregister-gap
+    patterns:
+      - pattern-either:
+          - pattern: |
+              io_unpin_pages(...)
+          - pattern: |
+              io_free_page_table(...)
+    message: >
+      Resource cleanup operation. In io_uring, unregistration does not
+      wait for in-flight operations to complete. If pages are unpinned
+      while I/O still references them, the result is UAF.
+      CVE-2024-0582 exploited this in IORING_UNREGISTER_PBUF_RING.
+      Audit: are there any unpin/free operations without completion tracking?
+    severity: WARNING
+    languages: [c]
+    paths:
+      include:
+        - io_uring/

@@ -1,0 +1,3 @@
+# Find deactivation functions followed by free/put
+# CVE-2023-4244 pattern: nft_setelem_deactivate called without matching free
+nft_setelem_deactivate(_, _, _, _)

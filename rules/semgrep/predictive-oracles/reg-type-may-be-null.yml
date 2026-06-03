@@ -1,0 +1,16 @@
+rules:
+  - id: predictive-oracle-nullable-arithmetic
+    patterns:
+      - pattern: |
+          reg_type_may_be_null($TYPE)
+      - pattern-inside: |
+          adjust_ptr_min_max_vals(...) { ... }
+    message: >
+      Pointer arithmetic on nullable (OR_NULL) type. CVE-2022-23222 exploited
+      arithmetic on PTR_TO_ALLOC_MEM_OR_NULL before null-check.
+      Verify all callers check for null before dereference.
+    severity: WARNING
+    languages: [c]
+    paths:
+      include:
+        - kernel/bpf/

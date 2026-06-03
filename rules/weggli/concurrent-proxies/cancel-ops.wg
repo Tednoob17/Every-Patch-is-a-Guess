@@ -1,0 +1,2 @@
+# Find io_uring cancellation operations (UAF candidates)
+io_cancel_req_match(_, _)

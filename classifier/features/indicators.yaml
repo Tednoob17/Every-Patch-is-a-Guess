@@ -1,0 +1,37 @@
+# Family classification indicators (Q1/Q2/Q3 from Section 6.1)
+
+logical_engine:
+  keywords:
+    - _create
+    - _destroy
+    - _abort
+    - _rollback
+    - _deactivate
+    - genmask
+    - generation counter
+    - refcount
+  weight: 1.0
+
+predictive_oracle:
+  keywords:
+    - verifier
+    - validator
+    - JIT
+    - abstract interpretation
+    - range tracking
+    - bounds tracking
+    - type system
+    - tnum
+  weight: 1.0
+
+concurrent_proxy:
+  keywords:
+    - mmap
+    - ring buffer
+    - zero-copy
+    - fast path
+    - sqe
+    - io_uring
+    - shared memory
+    - async
+  weight: 1.0

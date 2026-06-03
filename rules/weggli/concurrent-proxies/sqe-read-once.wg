@@ -1,0 +1,3 @@
+# Find SQE field reads (TOCTOU candidates)
+# Multiple reads of the same field create a race window
+READ_ONCE($sqe->_)

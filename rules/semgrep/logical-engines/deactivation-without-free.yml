@@ -1,0 +1,22 @@
+rules:
+  - id: logical-engine-deactivation-without-free
+    pattern-either:
+      - pattern: |
+          nft_setelem_deactivate(...)
+          ...
+          // No matching nft_setelem_free/$free in same path
+      - pattern: |
+          $SET->ops->deactivate(...)
+          ...
+          // Check if deallocate/free follows
+    message: >
+      Deactivation without corresponding free — structural twin candidate.
+      If a security patch added locking around one deactivation path, check
+      whether this path was also hardened.
+    severity: WARNING
+    languages: [c]
+    paths:
+      include:
+        - net/netfilter/
+        - fs/
+        - security/
