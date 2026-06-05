@@ -1,4 +1,4 @@
-# Validation Findings — Linux 7.1-rc1
+# Validation Findings — Linux 7.1.0-rc1
 
 All tools tested against Linux 7.1-rc1 (commit `a8e7ef3cec99`)
 on 2026-06-04. See `validation/scripts/` for automation.

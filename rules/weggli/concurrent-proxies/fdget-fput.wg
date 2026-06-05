@@ -1,11 +1,11 @@
-# Find fdget() without matching fput() in same scope
+# Find fget()/fdget() without matching fput()/fdput() in same scope
 # CVE-2021-20226 / CVE-2021-3491 pattern: missing fdput in io_uring async paths
 #
 # Usage:
-#   weggli '{ fdget(_); ... -fdput; }' io_uring/  (PROBLEM: no neg in weggli)
+#   weggli '{ fget(_); ... -fput; }' io_uring/  (PROBLEM: no neg in weggli)
 #
-# Better: find functions with fdget and check manually for fput/fdput:
-#   weggli 'fdget(_)' io_uring/
+# Better: find functions with fget and check manually for fput:
+#   weggli 'fget(_)' io_uring/
 #
-# Find async issue functions with fdget:
-#   weggli '{ io_$(op)_issue(...) { ... fdget(_) ... }' io_uring/
+# Find async issue functions with fget:
+#   weggli '{ io_$(op)_issue(...) { ... fget(_) ... }' io_uring/

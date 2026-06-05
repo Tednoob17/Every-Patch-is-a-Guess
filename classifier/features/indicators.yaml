@@ -27,10 +27,8 @@ logical_engine:
     - _remove
     - transaction
     - commit
-    - abort
     - _cancel
     - undo
-    - rollback
   weight: 1.0
 
 predictive_oracle:
@@ -49,11 +47,9 @@ predictive_oracle:
     - regsafe
     - precise
     - ALU32
-    - alu32
     - subreg
     - OR_NULL
     - nullable
-    - jit
     - eBPF
     - bpf
     - checker

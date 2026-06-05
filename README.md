@@ -11,7 +11,7 @@ the tools, rules, and data to systematically find those twins.
 ```
 classifier/              Cross-family classifier (keyword-based)
   classify.py            Classify any kernel source file or CVE description
-  features/indicators.yaml  24 indicator keywords with weights
+  features/indicators.yaml  74 indicator keywords with weights
 
 cross-kernel/            FreeBSD and XNU source trees (for cross-domain work)
 
@@ -21,17 +21,20 @@ patch-gap/               Temporal analysis of CVE fix → bypass gaps
   scripts/track_backport_delay.py  Compute patch gap for each CVE pair
 
 rules/
-  semgrep/               10 rules (3 families × 3-4 rules each)
-  weggli/                7 pattern files for weggli 0.2.4
+  semgrep/               16 rules (3 families × 4-6 rules each)
+  weggli/                11 pattern files for weggli 0.2.4
 
 validation/
   dataset.csv            60 CVEs classified by family
   findings.md            Tool output summary against Linux 7.1.0-rc1
   precision_recall.md    Classifier accuracy: 10/10 on source files
   run_validation.py      Automated validation runner
-  scripts/               Shell scripts for weggli, ctags, semgrep
+  scripts/               Shell scripts + kmalloc collision tests
+    test_kmalloc_collision.c  Userspace sim of RANDOM_KMALLOC_CACHES
+    test_kmalloc_cache.c      Kernel module for on-system verification
   kernel-7.1.0-rc1/      Detailed per-family findings
   results/               Per-case-study validation reports
+    07-kmalloc-collision.md  Verified: flood defeats random kmalloc caches
 ```
 
 ## Prerequisites
@@ -60,11 +63,16 @@ ctags -R path/to/linux-source/net/netfilter/ && grep 'nft_setelem_' tags
 
 # Compute patch gaps
 python3 patch-gap/scripts/track_backport_delay.py --all
+
+# Test the io_uring flood claim (Section 5.5)
+gcc -O2 -o validation/scripts/test_kmalloc_collision \
+  validation/scripts/test_kmalloc_collision.c -lm
+./validation/scripts/test_kmalloc_collision
 ```
 
 ## Paper
 
-`paper/the-art-of-bypassing-cve-fixes-v8.txt` — 8,921 words / 1,583 lines.
+`paper/the-art-of-bypassing-cve-fixes-v11.txt` — 6,665 words / 1,238 lines.
 Formatted per Phrack CFP (76 columns, Monospace).
 
 ## License

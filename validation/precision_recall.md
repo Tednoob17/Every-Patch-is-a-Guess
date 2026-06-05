@@ -6,7 +6,7 @@ The keyword-based classifier (`classifier/classify.py`) is tested on **actual
 kernel source files** representing each family, plus the 12 case-study CVEs
 from the paper. Ground truth is the family assignment from Section 3–5.
 
-Classifier uses 24 keyword patterns from `classifier/features/indicators.yaml`
+Classifier uses 74 keyword patterns from `classifier/features/indicators.yaml`
 with uniform weight 1.0. A classification is *correct* if the family with the
 highest keyword score exceeds 0.6 confidence.
 
@@ -69,10 +69,11 @@ The decision procedure in Section 6.1 (Q1–Q3) resolves this:
 ## Limitations
 
 1. **Keyword incompleteness:** `nft_set_pipapo` (AVX2 resizing) uses none of
-   the 24 indicator keywords — would miss as Logical Engine in automated scan
+   the 74 indicator keywords — would miss as Logical Engine in automated scan
 2. **No negative weighting:** e.g., `mmap` appears in BPF JIT (predictive_oracle)
    and io_uring (concurrent_proxy) — should be context-dependent
 3. **Static thresholds:** 0.6 confidence cutoff is arbitrary; cross-validation
    would determine the optimal value
 4. **Single-repo validation:** All tested on Linux 7.1-rc1; cross-kernel
-   validation (FreeBSD, XNU) is aspirational per Section 5
+   validation (FreeBSD, XNU) is in progress; see Section 7 for
+   the Windows Kerberos chain validating the framework cross-platform

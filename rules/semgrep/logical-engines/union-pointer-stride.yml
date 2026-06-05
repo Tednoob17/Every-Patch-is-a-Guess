@@ -19,5 +19,4 @@ rules:
       include:
         - net/netfilter/
         - fs/
-        - drivers/
-        - sound/
+        - kernel/

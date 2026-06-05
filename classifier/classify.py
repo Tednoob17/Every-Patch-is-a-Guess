@@ -122,7 +122,8 @@ def main():
             for fname in files:
                 if fname.endswith(".c"):
                     fpath = os.path.join(root, fname)
-                    scores = classify_file(fpath, indicators)
+                    with open(fpath, errors="ignore") as f:
+                        scores = classify_string(f.read(), indicators)
                     family, conf = decide(scores, args.threshold)
                     results[fpath] = (family, conf, scores)
         # Show summary

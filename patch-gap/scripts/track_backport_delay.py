@@ -17,6 +17,7 @@ Requires:
 
 import argparse
 import csv
+import os
 import re
 import subprocess
 import sys
@@ -265,8 +266,8 @@ def main():
     parser.add_argument("--all", action="store_true", help="Process all CVEs in dataset")
     parser.add_argument(
         "--repo",
-        default="/home/sig42/ph/archives.phrack.org/the-art-of-bypassing-cve-fixes/cross-kernel/linux-kernel",
-        help="Path to Linux kernel git repo",
+        default=os.path.join(os.path.dirname(__file__), "..", "..", "cross-kernel", "linux-kernel"),
+        help="Path to Linux kernel git repo (default: cross-kernel/linux-kernel in project root)",
     )
     parser.add_argument(
         "--output",

@@ -5,6 +5,10 @@
 
 KERNEL_DIR="${1:-$HOME/phrack/linux-kernel}"
 RESULTS_DIR="/tmp/vuln-research-results"
+if [ -z "$RESULTS_DIR" ] || [ "$RESULTS_DIR" = "/" ] || [ "$RESULTS_DIR" = "/tmp" ]; then
+    echo "Error: RESULTS_DIR is unsafe ($RESULTS_DIR). Aborting." >&2
+    exit 1
+fi
 rm -rf "$RESULTS_DIR" && mkdir -p "$RESULTS_DIR"
 
 if [ ! -d "$KERNEL_DIR" ]; then

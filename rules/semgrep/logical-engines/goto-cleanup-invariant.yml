@@ -17,6 +17,5 @@ rules:
     languages: [c]
     paths:
       include:
-        - net/netfilter/
-        - fs/xfs/
-        - security/selinux/
+        - net/netfilter/nf_tables_api.c
+        - net/netfilter/nft_*.c
