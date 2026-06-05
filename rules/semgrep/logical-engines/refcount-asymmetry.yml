@@ -4,11 +4,8 @@ rules:
       - pattern-either:
           - pattern: atomic_dec($REF)
           - pattern: kref_put($REF, ...)
-          - pattern: put_$TYPE(...)
-      - pattern-not-inside: |
-          ... 
+      - pattern-not: |
           atomic_inc($REF)
-          ...
     message: >
       Reference count decrement without matching increment in the same
       function scope. In cleanup/abort paths, asymmetric refcount operations

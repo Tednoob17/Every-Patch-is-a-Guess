@@ -1,0 +1,17 @@
+rules:
+  - id: concurrent-proxy-fdget-call
+    patterns:
+      - pattern-either:
+          - pattern: fdget($FD)
+          - pattern: fget($FD)
+    message: >
+      fdget()/fget() in io_uring. File references must have a matching
+      fdput()/fput() on all completion paths. CVE-2021-20226 and
+      CVE-2021-3491 exploited missing fdput in IORING_OP_CLOSE and
+      PROVIDE_BUFFERS paths.
+      Audit: trace each fdget/fget to its corresponding put.
+    severity: WARNING
+    languages: [c]
+    paths:
+      include:
+        - io_uring/

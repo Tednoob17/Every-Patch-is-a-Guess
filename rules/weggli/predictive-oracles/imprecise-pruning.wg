@@ -1,0 +1,11 @@
+# Find imprecise register pruning decisions
+# CVE-2023-2163 pattern: !reg->precise bypasses bounds checking in regsafe()
+#
+# Usage:
+#   weggli 'if (!$reg->precise) { return true; }' kernel/bpf/
+#
+# Find all regsafe() pruning shortcuts that may diverge from type system:
+#   weggli 'if (!reg->precise) { return _; }' kernel/bpf/verifier.c
+#
+# After a pruning fix, find other regsafe return paths that skip bounds:
+#   weggli '{ regsafe(...) { ... return true; } }' kernel/bpf/verifier.c

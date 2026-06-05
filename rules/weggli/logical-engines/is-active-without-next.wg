@@ -1,4 +1,15 @@
 # Find nft_is_active calls without _next variant
 # CVE-2024-1085 pattern: using current gen instead of next gen
-# Pipe through: weggli 'nft_is_active(_, _)' | weggli -e 'nft_is_active_next(_, _)' --not
-nft_is_active(_, _)
+#
+# Usage (direct pattern):
+#   weggli 'nft_is_active(_, _)' net/netfilter/
+#
+# To exclude nft_is_active_next matches, use weggli's not: sub-query:
+#   weggli '{ not: nft_is_active_next(_, _); nft_is_active(_, _); }' net/netfilter/
+#
+# Structural twin search for Logical Engines:
+# After any nf_tables patch, find all functions that operate on the
+# same object type and check if they have the same invariants.
+#   weggli 'nft_setelem_deactivate(_, _, _, _)' net/netfilter/
+#   weggli 'nft_setelem_catchall_deactivate(_, _, _)' net/netfilter/
+#   weggli 'nft_setelem_catchall_destroy(_)' net/netfilter/

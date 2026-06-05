@@ -4,7 +4,8 @@
 # Usage: ./run-all.sh <kernel-source-dir>
 
 KERNEL_DIR="${1:-$HOME/phrack/linux-kernel}"
-SCRIPT_DIR="$(cd "$(dirname "$0")/.." && pwd)"
+BASE_DIR="$(cd "$(dirname "$0")/../.." && pwd)"
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 
 if [ ! -d "$KERNEL_DIR" ]; then
     echo "Error: Kernel source directory not found: $KERNEL_DIR"
@@ -12,69 +13,60 @@ if [ ! -d "$KERNEL_DIR" ]; then
     exit 1
 fi
 
-cd "$KERNEL_DIR" || exit 1
-
 echo "============================================"
 echo "  The Art of Bypassing CVE Fixes           "
 echo "  Vulnerability Research Framework          "
 echo "============================================"
 
-run_semgrep() {
-    echo ""
-    echo "--- semgrep: $1 ---"
-    if command -v semgrep &>/dev/null; then
-        semgrep --quiet --config "$SCRIPT_DIR/semgrep-rules/$1" \
-            "$KERNEL_DIR" 2>/dev/null || true
-    else
-        echo "semgrep not installed. Install: pip3 install semgrep"
-    fi
-}
-
-run_weggli() {
-    echo ""
-    echo "--- weggli: $1 ---"
-    if command -v weggli &>/dev/null; then
-        local TARGET="$2"
-        shift 2
-        for pattern in "$SCRIPT_DIR/weggli-patterns/$1/"*.wg; do
-            [ -f "$pattern" ] && weggli --rules "$pattern" "$KERNEL_DIR/$TARGET" 2>/dev/null
-        done
-    else
-        echo "weggli not installed. Install: cargo install weggli"
-    fi
-}
-
-run_ctags() {
-    echo ""
-    echo "--- ctags: $1 ---"
-    if command -v ctags &>/dev/null; then
-        bash "$SCRIPT_DIR/ctags-commands/$1/run.sh"
-    else
-        echo "ctags not installed. Install: apt install universal-ctags"
-    fi
-}
-
-# ===========================
-# Run all three families
-# ===========================
+echo ""
+echo "===== LOGICAL ENGINES (nf_tables) ====="
 
 echo ""
-echo "===== LOGICAL ENGINES ====="
-run_semgrep logical-engines/
-run_ctags logical-engines/
-run_weggli logical-engines/ net/netfilter/
+echo "--- weggli: nft_is_active (all sites) ---"
+weggli 'nft_is_active(_, _)' "$KERNEL_DIR/net/netfilter/" 2>/dev/null | grep -o '^[^:]*:[0-9]*'
 
 echo ""
-echo "===== PREDICTIVE ORACLES ====="
-run_semgrep predictive-oracles/
-run_ctags predictive-oracles/
-run_weggli predictive-oracles/ kernel/bpf/
+echo "--- weggli: nft_setelem_catchall_deactivate ---"
+weggli 'nft_setelem_catchall_deactivate(_, _, _)' "$KERNEL_DIR/net/netfilter/" 2>/dev/null | grep -o '^[^:]*:[0-9]*'
 
 echo ""
-echo "===== CONCURRENT PROXIES ====="
-run_semgrep concurrent-proxies/
-run_ctags concurrent-proxies/
-run_weggli concurrent-proxies/ io_uring/
+echo "--- ctags: nft_setelem_* functions ---"
+ctags --exclude='.git' -R --languages=C "$KERNEL_DIR/net/netfilter/" 2>/dev/null
+grep 'nft_setelem_' tags 2>/dev/null | awk '{print $1}' | sort -u
+rm -f tags 2>/dev/null
+
+echo ""
+echo "===== PREDICTIVE ORACLES (eBPF) ====="
+
+echo ""
+echo "--- weggli: ALU32 helpers ---"
+weggli 'scalar32_min_max_and(_, _)' "$KERNEL_DIR/kernel/bpf/verifier.c" 2>/dev/null | grep -o '^[^:]*:[0-9]*'
+weggli 'scalar32_min_max_or(_, _)' "$KERNEL_DIR/kernel/bpf/verifier.c" 2>/dev/null | grep -o '^[^:]*:[0-9]*'
+weggli 'scalar32_min_max_xor(_, _)' "$KERNEL_DIR/kernel/bpf/verifier.c" 2>/dev/null | grep -o '^[^:]*:[0-9]*'
+
+echo ""
+echo "--- ctags: ALL scalar32_min_max functions ---"
+ctags --exclude='.git' -R --languages=C "$KERNEL_DIR/kernel/bpf/" 2>/dev/null
+grep 'scalar32_min_max_' tags 2>/dev/null | awk '{print $1}' | sort -u
+rm -f tags 2>/dev/null
+
+echo ""
+echo "===== CONCURRENT PROXIES (io_uring) ====="
+
+echo ""
+echo "--- weggli: SQE TOCTOU reads ---"
+echo "All READ_ONCE(sqe->) calls:"
+weggli 'READ_ONCE($sqe->_)' "$KERNEL_DIR/io_uring/" 2>/dev/null | grep -o '^[^:]*:[0-9]*' | sort -u | head -20
+echo ""
+echo "Functions with multiple SQE reads (TOCTOU risk):"
+weggli '{ READ_ONCE($sqe->_); READ_ONCE($sqe->_); }' "$KERNEL_DIR/io_uring/" 2>/dev/null | grep -o '^[^:]*:[0-9]*' | sort -u | head -10
+
+echo ""
+echo "--- ctags: cancellation paths ---"
+ctags --exclude='.git' -R --languages=C "$KERNEL_DIR/io_uring/" 2>/dev/null
+echo "io_cancel/io_kill functions:"
+grep 'io_cancel\|io_kill' tags 2>/dev/null | awk '{print $1}' | sort -u
+rm -f tags 2>/dev/null
 
 echo ""
 echo "============================================"

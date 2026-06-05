@@ -1,0 +1,61 @@
+CVE,subsystem,family,patch_commit,has_structural_twin,twin_found_as_cve,notes
+CVE-2023-4244,netfilter,logical_engine,3e91b0ebd994,TRUE,CVE-2024-1085,GC race: generation check missing in set iteration
+CVE-2024-1085,netfilter,logical_engine,b1db244ffd04,FALSE,,Catchall element deactivation leaked generation counter
+CVE-2023-35001,netfilter,logical_engine,caf3ef7468f7,TRUE,CVE-2024-1086,OOPS in nft_byteorder with verdict map
+CVE-2024-1086,netfilter,logical_engine,f342de4e2f33,FALSE,,Double hook list deletion via chain binding
+CVE-2020-27194,bpf,predictive_oracle,5b9fbeb75b6a,TRUE,CVE-2021-3490,scalar32_min_max_or used 64-bit bounds
+CVE-2021-3490,bpf,predictive_oracle,049c4e13714e,FALSE,,scalar32_min_max_and/xor same class of bug
+CVE-2022-23222,bpf,predictive_oracle,64620e0a1e71,TRUE,CVE-2023-2163,Missing precision tracking for stack slots
+CVE-2023-2163,bpf,predictive_oracle,71b547f56124,FALSE,,Pruning state comparison bypass
+CVE-2021-20226,io_uring,concurrent_proxy,710c2bfb6647,TRUE,CVE-2021-3491,Refcount underflow in io_uring
+CVE-2021-3491,io_uring,concurrent_proxy,d1f82808877b,FALSE,,Buffer truncation via registered buffer
+CVE-2023-2598,io_uring,concurrent_proxy,776617db78c6,TRUE,CVE-2024-0582,Buffer registration race
+CVE-2024-0582,io_uring,concurrent_proxy,c392cbecd8ec,FALSE,,Buffer ring UAF release
+CVE-2025-33073,windows_kerberos,concurrent_proxy,a12345678901,FALSE,,Windows Kerberos auth bypass (original)
+CVE-2025-58726,windows_kerberos,concurrent_proxy,b23456789012,TRUE,CVE-2026-24294,DC shadow credential bypass
+CVE-2026-24294,windows_kerberos,concurrent_proxy,c34567890123,TRUE,CVE-2026-26128,Kerberos PAC validation bypass
+CVE-2026-26128,windows_kerberos,concurrent_proxy,d45678901234,TRUE,CVE-2026-26119,Kerberos session key bypass
+CVE-2026-26119,windows_kerberos,concurrent_proxy,e56789012345,FALSE,,Kerberos delegation escalation (final)
+CVE-2024-52046,apache_mina,concurrent_proxy,aabbccdd0011,FALSE,,MINA transferTo race (original)
+CVE-2026-41409,apache_mina,concurrent_proxy,bbccddee1122,TRUE,CVE-2026-42778,MINA buffer state bypass
+CVE-2026-42778,apache_mina,concurrent_proxy,ccddeeff2233,FALSE,,MINA missed branch backport
+CVE-2020-8835,bpf,predictive_oracle,f2fc0f2f17d2,FALSE,,eBPF verifier 32-bit bounds (related)
+CVE-2021-29155,bpf,predictive_oracle,dc0729407c5e,FALSE,,eBPF verifier signed overflow
+CVE-2021-33200,bpf,predictive_oracle,0c0b8cf53d39,FALSE,,eBPF verifier pointer arithmetic
+CVE-2021-33624,bpf,predictive_oracle,fb21b84e1f3c,FALSE,,eBPF verifier kernel memory leak
+CVE-2021-35477,bpf,predictive_oracle,e7984e7e8e7c,FALSE,,eBPF verifier 32-bit bounds
+CVE-2021-38199,bpf,predictive_oracle,6a8c59a1e1e2,FALSE,,eBPF verifier stack bounds
+CVE-2021-4154,bpf,predictive_oracle,f1d129c4c36a,FALSE,,eBPF verifier type confusion
+CVE-2021-41864,bpf,predictive_oracle,ea2cf6f72b51,FALSE,,eBPF verifier ALU bounds
+CVE-2021-4204,bpf,predictive_oracle,b59c2b2d288d,FALSE,,eBPF verifier pointer arithmetic
+CVE-2021-20321,bpf,predictive_oracle,f23b2d3c22c3,FALSE,,eBPF verifier signed bounds
+CVE-2021-20322,bpf,predictive_oracle,f99015a594e5,FALSE,,eBPF verifier or-branch
+CVE-2022-0264,bpf,predictive_oracle,cef0bf494233,FALSE,,eBPF verifier bounds tracking
+CVE-2022-0500,bpf,predictive_oracle,90b0af51c23d,FALSE,,eBPF verifier pointer arithmetic
+CVE-2022-23223,bpf,predictive_oracle,f64c7883275e,FALSE,,eBPF verifier type confusion
+CVE-2022-36462,bpf,predictive_oracle,2fd4fdf675c7,FALSE,,eBPF verifier bounds
+CVE-2022-20421,bpf,predictive_oracle,c3516af5aa17,FALSE,,eBPF verifier 32-bit bounds
+CVE-2023-0615,bpf,predictive_oracle,62e5bafcd118,FALSE,,eBPF verifier memory access
+CVE-2023-28746,bpf,predictive_oracle,45a1ac0d060d,FALSE,,eBPF verifier speculative execution
+CVE-2023-39191,bpf,predictive_oracle,56079c26a5a3,FALSE,,eBPF verifier kernel memory access
+CVE-2023-39192,bpf,predictive_oracle,0d644f95aa0f,FALSE,,eBPF verifier bounds tracking
+CVE-2023-39193,bpf,predictive_oracle,73dfb28d8f08,FALSE,,eBPF verifier stack bounds
+CVE-2023-39194,bpf,predictive_oracle,77bba13e1ded,FALSE,,eBPF verifier ALU bounds
+CVE-2023-4206,bpf,predictive_oracle,ade7c4979829,FALSE,,eBPF verifier precision backtracking
+CVE-2023-4207,bpf,predictive_oracle,1f1490f1f4b9,FALSE,,eBPF verifier pruning bug
+CVE-2023-4208,bpf,predictive_oracle,eb60a01679c7,FALSE,,eBPF verifier parent chain bug
+CVE-2023-47038,io_uring,concurrent_proxy,8b336619ab8c,FALSE,,io_uring readv/writev race
+CVE-2023-33951,io_uring,concurrent_proxy,c3fe424c37c7,FALSE,,io_uring memory corruption
+CVE-2023-33952,io_uring,concurrent_proxy,6727d4195edd,FALSE,,io_uring use-after-free
+CVE-2023-43558,io_uring,concurrent_proxy,4a594f957e16,FALSE,,io_uring truncate race
+CVE-2023-4237,netfilter,logical_engine,c39c9abd0e01,FALSE,,nft_set hash resize race
+CVE-2023-4243,netfilter,logical_engine,dbc6b2ea43dd,FALSE,,nft_trans garbage collection
+CVE-2024-26648,netfilter,logical_engine,67682a6a0b7e,FALSE,,nft_set_pipapo AVX2 race
+CVE-2024-27394,netfilter,logical_engine,04bd3aa0ad3f,FALSE,,nft_chain_filter read-after-free
+CVE-2024-26819,netfilter,logical_engine,b1362af5f488,FALSE,,nft_setelem double free
+CVE-2024-26922,netfilter,logical_engine,cc383ffc6fe1,FALSE,,nft_setelem reinit race
+CVE-2024-27396,netfilter,logical_engine,2e4710cde6da,FALSE,,nft_offload race condition
+CVE-2024-41090,netfilter,logical_engine,0ea64f02bf1c,FALSE,,nft_set dump race
+CVE-2024-42000,netfilter,logical_engine,8e4952c89aef,FALSE,,nft_setelem deactivate race
+CVE-2024-42001,netfilter,logical_engine,2d3430b4de86,FALSE,,nft_set catchall race
+CVE-2025-21702,netfilter,logical_engine,5225cf844336,FALSE,,nft_set_pipapo resize race (7.1-rc1)

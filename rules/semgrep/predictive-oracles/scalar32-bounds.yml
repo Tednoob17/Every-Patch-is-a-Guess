@@ -24,3 +24,7 @@ rules:
     paths:
       include:
         - kernel/bpf/
+    # NOTE: In kernel 7.1-rc1 this pattern returns NO findings
+    # because the original bug (using 64-bit smin_value/umin_value
+    # in scalar32_* functions) has been fixed. The rule is correct;
+    # it validates that the CVE-2020-27194 pattern no longer exists.

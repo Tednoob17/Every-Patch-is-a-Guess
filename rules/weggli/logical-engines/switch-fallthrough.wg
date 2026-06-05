@@ -1,0 +1,13 @@
+# Find nested switch-fallthrough patterns (verdict domain confusion)
+# CVE-2024-1086 pattern: mask-based validation with fallthrough
+# overapproximates valid domain
+#
+# Usage:
+#   weggli '{ switch(_) { ... switch(_) { ... } fallthrough; } }' net/netfilter/
+#
+# Find mask-and-fallthrough patterns in validation logic:
+#   weggli 'data->verdict.code & NF_VERDICT_MASK' net/netfilter/
+#
+# After a verdict validation fix, find all value-take functions
+# that accept user-controlled verdicts:
+#   weggli '{ data->verdict.code }' net/netfilter/nf_tables_api.c

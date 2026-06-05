@@ -1,3 +1,11 @@
 # Find SQE field reads (TOCTOU candidates)
-# Multiple reads of the same field create a race window
-READ_ONCE($sqe->_)
+# Usage (direct patterns):
+#
+# All SQE reads:
+#   weggli 'READ_ONCE($sqe->_)' io_uring/
+#
+# Functions with multiple SQE reads (TOCTOU risk):
+#   weggli '{ READ_ONCE($sqe->_); READ_ONCE($sqe->_); }' io_uring/
+#
+# Each READ_ONCE(sqe->...) is a potential race window because
+# userspace can modify the shared memory between reads.

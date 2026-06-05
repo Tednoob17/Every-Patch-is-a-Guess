@@ -33,7 +33,7 @@ run_freebsd() {
     echo "CVE-2026-4747: RPCSEC_GSS stack buffer overflow"
     echo ""
     echo "strcpy/sprintf in NFS kernel code:"
-    rg -n 'strcpy\|sprintf\|strcat' "$FREEBSD/sys/fs/nfs/" 2>/dev/null | head -20
+    rg -n 'strcpy|sprintf|strcat' "$FREEBSD/sys/fs/nfs/" 2>/dev/null | head -20
     echo ""
     echo "Stack buffers in RPCSEC_GSS:"
     rg -n 'char\s+\w+\[' "$FREEBSD/sys/rpc/" 2>/dev/null | head -20

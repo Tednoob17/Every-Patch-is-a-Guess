@@ -1,4 +1,8 @@
 # Family classification indicators (Q1/Q2/Q3 from Section 6.1)
+#
+# Each family has a weight scan. The classifier sums matched keyword
+# weights per family and assigns the highest-scoring family.
+# Threshold is configurable in classify.py (default: 0.50).
 
 logical_engine:
   keywords:
@@ -10,6 +14,23 @@ logical_engine:
     - genmask
     - generation counter
     - refcount
+    - state machine
+    - lifecycle
+    - set_elem
+    - cleanup
+    - alloc
+    - free
+    - init
+    - _exit
+    - _unlink
+    - _insert
+    - _remove
+    - transaction
+    - commit
+    - abort
+    - _cancel
+    - undo
+    - rollback
   weight: 1.0
 
 predictive_oracle:
@@ -22,6 +43,25 @@ predictive_oracle:
     - bounds tracking
     - type system
     - tnum
+    - scalar32
+    - reg_type
+    - is_branch_taken
+    - regsafe
+    - precise
+    - ALU32
+    - alu32
+    - subreg
+    - OR_NULL
+    - nullable
+    - jit
+    - eBPF
+    - bpf
+    - checker
+    - abstract state
+    - value tracking
+    - domain
+    - predicate
+    - symbolic
   weight: 1.0
 
 concurrent_proxy:
@@ -34,4 +74,22 @@ concurrent_proxy:
     - io_uring
     - shared memory
     - async
+    - read_once
+    - copy_from_user
+    - __get_user
+    - fdget
+    - fdput
+    - fget
+    - TOCTOU
+    - race
+    - concurrent
+    - unpin
+    - cancel
+    - timeout
+    - submit
+    - completion
+    - ring
+    - buffer
+    - user_data
+    - sqe_flags
   weight: 1.0

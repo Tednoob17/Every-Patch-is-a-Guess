@@ -1,0 +1,52 @@
+rules:
+  - id: predictive-oracle-adjacent-verifier-domain
+    patterns:
+      - pattern-either:
+          - pattern: |
+              if ($REG->precise) { ... }
+          - pattern: |
+              if (!$REG->precise) { ... }
+      - pattern-inside: |
+          function(...) { ... }
+    message: >
+      Register precision and bounds tracking may diverge: a register
+      marked !precise in one verifier pass can bypass pruning decisions
+      that depend on bounds, while the type system still allows its use.
+      CVE-2023-2163 exploited this gap: !precise registers bypassed
+      regsafe() bounds checking during state pruning.
+      Audit: ensure precision and bounds are verified in the same pass.
+    severity: WARNING
+    languages: [c]
+    paths:
+      include:
+        - kernel/bpf/
+  - id: predictive-oracle-is-branch-taken-pruning
+    patterns:
+      - pattern: is_branch_taken(...)
+    message: >
+      is_branch_taken() is a pruning decision point. If any dimension
+      of the verifier state (type, bounds, precision) disagrees with
+      another pass, the oracle produces a false positive pruning.
+      Verify that is_branch_taken() checks all state dimensions
+      uniformly, especially for mixed arithmetic/type operations.
+    severity: INFO
+    languages: [c]
+    paths:
+      include:
+        - kernel/bpf/
+  - id: predictive-oracle-jit-backend-opcode
+    patterns:
+      - pattern-either:
+          - pattern: "case BPF_ALU:"
+          - pattern: "case BPF_ALU64:"
+    message: >
+      JIT backend implements a BPF ALU/ALU64 instruction. The JIT's
+      native code behavior may diverge from the verifier's semantic
+      model. Common gaps: flag register behavior, implicit truncation,
+      different overflow semantics. Compare JIT dump against
+      verifier expectations for this opcode.
+    severity: INFO
+    languages: [c]
+    paths:
+      include:
+        - arch/*/net/

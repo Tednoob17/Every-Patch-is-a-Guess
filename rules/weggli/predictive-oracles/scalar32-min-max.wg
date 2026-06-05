@@ -1,3 +1,11 @@
 # Find scalar32_min_max function calls (ALU32 boundary tracking)
 # CVE-2020-27194 / CVE-2021-3490 pattern: 32-bit operations using 64-bit bounds
 scalar32_min_max_and(_, _)
+scalar32_min_max_or(_, _)
+scalar32_min_max_xor(_, _)
+scalar32_min_max_lsh(_, _)
+scalar32_min_max_rsh(_, _)
+scalar32_min_max_arsh(_, _)
+#
+# Find all scalar32 helpers in verifier for audit:
+#   weggli 'scalar32_min_max_$(op)' kernel/bpf/verifier.c

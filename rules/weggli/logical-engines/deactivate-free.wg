@@ -1,3 +1,11 @@
-# Find deactivation functions followed by free/put
-# CVE-2023-4244 pattern: nft_setelem_deactivate called without matching free
-nft_setelem_deactivate(_, _, _, _)
+# Find deactivation functions — structural twin candidates
+# CVE-2023-4244 pattern: nft_setelem_deactivate called
+#
+# Usage (direct pattern):
+#   weggli 'nft_setelem_deactivate(_, _, _, _)' net/netfilter/
+#
+# To find catchall variants:
+#   weggli 'nft_setelem_catchall_deactivate(_, _, _)' net/netfilter/
+#   weggli 'nft_setelem_catchall_destroy(_)' net/netfilter/
+#   weggli 'nft_setelem_catchall_insert(_, _, _, _)' net/netfilter/
+#

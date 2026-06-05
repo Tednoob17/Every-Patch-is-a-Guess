@@ -1,58 +1,72 @@
 # The Art of Bypassing CVE Fixes
 
-Companion repository for the Phrack paper "Security is failure: The Art of Bypassing CVE Fixes".
+Companion repository for the Phrack paper by Ted "Tedsig42" Kouhouenou.
 
-## Structure
+**Thesis:** Kernel CVE fixes typically address one specific trigger without
+checking for structural twins in the same component. This repository contains
+the tools, rules, and data to systematically find those twins.
+
+## Repository Structure
 
 ```
-paper/                          # Paper source (txt + future PDF)
-rules/                          # Semgrep & weggli patterns by family
-  semgrep/                      #  logical-engines, predictive-oracles, concurrent-proxies
-  weggli/                       #  same structure
-classifier/                     # Cross-family classifier (Q1/Q2/Q3 → score)
-  features/
-validation/                     # Quantitative validation dataset + scripts
-  scripts/                      #  run-weggli.sh, run-ctags.sh, grep-based-analysis.sh
-  results/                      #  CVE mappings (01-06 case studies)
-  kernel-7.1.0-rc1/            #  Findings on Linux 7.1.0-rc1
-  methodology.md               #  Full methodology guide
-cross-kernel/                   # Framework applied to FreeBSD, XNU, ...
-  freebsd/                      #  bhyve, capsicum, etc.
-  xnu/                          #  IOKit, sandbox, mach_msg
-patch-gap/                      # Temporal patch-gap analysis
-  scripts/                      #  track_backport_delay.py
+classifier/              Cross-family classifier (keyword-based)
+  classify.py            Classify any kernel source file or CVE description
+  features/indicators.yaml  24 indicator keywords with weights
+
+cross-kernel/            FreeBSD and XNU source trees (for cross-domain work)
+
+paper/                   Paper text (Phrack format, 76 cols)
+
+patch-gap/               Temporal analysis of CVE fix → bypass gaps
+  scripts/track_backport_delay.py  Compute patch gap for each CVE pair
+
+rules/
+  semgrep/               10 rules (3 families × 3-4 rules each)
+  weggli/                7 pattern files for weggli 0.2.4
+
+validation/
+  dataset.csv            60 CVEs classified by family
+  findings.md            Tool output summary against Linux 7.1.0-rc1
+  precision_recall.md    Classifier accuracy: 10/10 on source files
+  run_validation.py      Automated validation runner
+  scripts/               Shell scripts for weggli, ctags, semgrep
+  kernel-7.1.0-rc1/      Detailed per-family findings
+  results/               Per-case-study validation reports
 ```
 
-## Requirements
+## Prerequisites
 
-- `weggli` >= 0.2.4 (`cargo install weggli`)
-- `universal-ctags` >= 5.0 (`apt install universal-ctags`)
-- `semgrep` >= 1.0.0 (`pip3 install semgrep`)
-- Linux kernel source tree (tested on v7.1.0-rc1)
+- Linux kernel source tree (any recent version, >=6.5)
+- `semgrep >= 1.60` (for YAML rules)
+- `weggli >= 0.2.4` (for .wg pattern files)
+- `ctags >= 5.9` (Universal Ctags, for function enumeration)
+- `python3 + pyyaml` (for classifier)
 
-## Quick Start
+## Quickstart
 
 ```bash
-# Point to your kernel source
-export KERNEL=$HOME/linux
+# Classify a kernel component
+python3 classifier/classify.py linux-source/net/netfilter/nf_tables_api.c
 
-# Run weggli analysis across all three families
-./validation/scripts/run-weggli.sh $KERNEL
+# Run semgrep rules against a kernel tree
+semgrep --config rules/semgrep/logical-engines/ \
+  --config rules/semgrep/predictive-oracles/ \
+  --config rules/semgrep/concurrent-proxies/ \
+  path/to/linux-source/net/netfilter/ path/to/linux-source/kernel/bpf/ \
+  path/to/linux-source/io_uring/
 
-# Run ctags structural analysis
-./validation/scripts/run-ctags.sh $KERNEL
+# Find structural twin functions
+ctags -R path/to/linux-source/net/netfilter/ && grep 'nft_setelem_' tags
 
-# Run grep-based analysis (fallback if semgrep unavailable)
-./validation/scripts/grep-based-analysis.sh $KERNEL
+# Compute patch gaps
+python3 patch-gap/scripts/track_backport_delay.py --all
 ```
 
-## Validated on Linux 7.1.0-rc1
+## Paper
 
-| Family | Pattern | Finding |
-|--------|---------|---------|
-| Logical Engine | `nft_is_active()` without `_next` | 9 sites (CVE-2024-1085 pattern) |
-| Logical Engine | `nft_setelem_*` structural twins | 22 functions including catchall |
-| Predictive Oracle | `scalar32_min_max_*` scatter | 14 ALU32 helpers |
-| Predictive Oracle | `OR_NULL` type tracking | Multiple in kernel/bpf/ |
-| Concurrent Proxy | `sqe->` TOCTOU reads | Multiple READ_ONCE sites |
-| Concurrent Proxy | Buffer registration parallelism | rsrc.c + kbuf.c paths |
+`paper/the-art-of-bypassing-cve-fixes-v8.txt` — 8,921 words / 1,583 lines.
+Formatted per Phrack CFP (76 columns, Monospace).
+
+## License
+
+GNU General Public License v2.0 — see LICENSE.

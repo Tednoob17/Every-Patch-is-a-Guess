@@ -1,0 +1,39 @@
+rules:
+  - id: concurrent-proxy-parallel-resource-register
+    patterns:
+      - pattern-either:
+          - pattern: IORING_REGISTER_BUFFERS
+          - pattern: IORING_REGISTER_PBUF_RING
+          - pattern: IORING_REGISTER_PROVIDED_BUFFERS
+    message: >
+      Parallel buffer registration mechanism. io_uring has multiple
+      independent buffer registration paths (fixed buffers in rsrc.c,
+      PBUF ring in kbuf.c, provided buffers). A fix to one path leaves
+      the others unhardened. CVE-2023-2598 fixed in rsrc.c but
+      CVE-2024-0582 exploited the identical gap in kbuf.c.
+      Audit: after any buffer registration fix, check all other paths
+      for the same assumption.
+    severity: INFO
+    languages: [c]
+    paths:
+      include:
+        - io_uring/
+  - id: concurrent-proxy-parallel-resource-cleanup
+    patterns:
+      - pattern-either:
+          - pattern: io_unpin_pages(...)
+          - pattern: io_free_page_table(...)
+          - pattern: kfree($RING->bufs)
+    message: >
+      Resource cleanup operation. In io_uring, unregistration does not
+      wait for in-flight operations to complete. If pages are unpinned
+      while I/O still references them, the result is UAF.
+      CVE-2024-0582: IORING_UNREGISTER_PBUF_RING unpins pages while
+      concurrent SQEs still access ring buffer memory.
+      Verify that all in-flight operations complete before resource
+      cleanup, or that page references are tracked per-operation.
+    severity: WARNING
+    languages: [c]
+    paths:
+      include:
+        - io_uring/

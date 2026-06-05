@@ -1,3 +1,9 @@
 # Find OR_NULL type references in BPF verifier
 # CVE-2022-23222 pattern: pointer arithmetic on nullable types
 reg_type_may_be_null(_)
+#
+# Find nullable type checks in adjust_ptr_min_max_vals:
+#   weggli 'reg_type_may_be_null(reg->type)' kernel/bpf/verifier.c
+#
+# After a null-check fix, find all path patterns missing the check:
+#   weggli 'PTR_TO_$(type)_OR_NULL' kernel/bpf/verifier.c

@@ -100,6 +100,6 @@ rg -n 'mach_msg_overwrite_t\|mach_msg_receive' osfmk/ipc/
 ## Tips for Cross-Kernel Research
 
 1. **FreeBSD** focuses on: dhclient, NFS/RPC, pf/ipfw, jail, capsicum
-2. **XNU** focuses on: IOKit drivers, Mach IPC, BSD networking, sandbox
+2. **XNU** focuses on: IOKit drivers, Mach IPC, BSD networking, MAC Framework
 3. The framework works identically — classify first, then find structural gaps
 4. Use `weggli` + `ctags` + `rg` as primary tools (same as Linux)

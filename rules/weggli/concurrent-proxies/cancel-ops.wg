@@ -1,2 +1,12 @@
 # Find io_uring cancellation operations (UAF candidates)
 io_cancel_req_match(_, _)
+io_kill_timeout(_, _, _)
+io_req_complete_defer(_)
+io_unpin_pages(_, _)
+io_free_page_table(_, _)
+#
+# Find all cleanup/unpin functions in io_uring:
+#   weggli 'io_unpin_pages|io_free_page_table|kfree(req->bufs)' io_uring/
+#
+# After a cleanup fix, find all parallel resource paths:
+#   weggli 'IORING_UNREGISTER_$(op)' io_uring/

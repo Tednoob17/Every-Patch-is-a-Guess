@@ -1,4 +1,8 @@
-# Validation Findings
+# Validation Findings — Linux 7.1.0-rc1
+
+**Note:** Results are specific to Linux 7.1.0-rc1 (commit a8e7ef3ce).
+Line numbers and counts may differ in other kernel versions. The patterns
+themselves are architecture-level and persist across versions.
 
 The framework was validated against Linux 7.1.0-rc1. All three families
 produce actionable results that confirm the paper's thesis.
@@ -47,7 +51,7 @@ or `grep -rn 'nft_setelem_' net/netfilter/nf_tables_api.c`
 
 ### Finding: ALU32 Architectural Scatter (CVE-2020-27194→CVE-2021-3490 pattern)
 
-17 ALU32 helper functions in kernel/bpf/verifier.c:
+14 ALU32 helper functions in kernel/bpf/verifier.c:
 
 ```
 scalar32_min_max_add     scalar32_min_max_sub     scalar32_min_max_mul
@@ -93,7 +97,7 @@ snapshot ALL fields at once is a bypass candidate.
 
 ### Finding: Cancellation Paths
 
-21 cancellation-related functions found in io_uring/. Each cancellation
+17 cancellation-related functions found in io_uring/. Each cancellation
 path that releases resources while in-flight operations still reference
 them is a UAF candidate (CVE-2024-0582 pattern).
 

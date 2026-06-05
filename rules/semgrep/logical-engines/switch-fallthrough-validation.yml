@@ -1,0 +1,35 @@
+rules:
+  - id: logical-engine-switch-fallthrough-overapprox
+    patterns:
+      - pattern: fallthrough;
+      - pattern-inside: |
+          switch (...) { ... }
+    message: >
+      fallthrough inside a switch. In validation logic, a fallthrough
+      from a default case that uses mask-based validation overapproximates
+      the valid domain: codes whose lower bits match the mask pass
+      regardless of upper bits. CVE-2024-1086 (nft_verdict_init) exploited
+      this: NF_VERDICT_MASK validation passed crafted codes like 0x00030003.
+      Replace mask+fallthrough with explicit top-level case list.
+    severity: WARNING
+    languages: [c]
+    paths:
+      include:
+        - net/netfilter/
+        - kernel/
+        - fs/
+        - security/
+  - id: logical-engine-mask-validation-only
+    patterns:
+      - pattern: |
+          $CODE & NF_VERDICT_MASK
+    message: >
+      Mask-based verdict validation. NF_VERDICT_MASK only checks lower
+      8 bits, allowing crafted upper bits to bypass validation as
+      drop-error or queue number fields. CVE-2024-1086 exploited this.
+      Verify exact verdict constant matching, not mask-based filtering.
+    severity: WARNING
+    languages: [c]
+    paths:
+      include:
+        - net/netfilter/

@@ -1,0 +1,62 @@
+rules:
+  - id: concurrent-proxy-multiple-user-copy
+    patterns:
+      - pattern-either:
+          - pattern: |
+              {
+                ...
+                copy_from_user($DST1, $SRC, ...);
+                ...
+                copy_from_user($DST2, $SRC, ...);
+                ...
+              }
+          - pattern: |
+              {
+                ...
+                copy_from_user($DST1, $SRC, ...);
+                ...
+                __get_user($X, $SRC);
+                ...
+              }
+    message: >
+      Two or more copies from the same userspace buffer in one function.
+      Each copy is a TOCTOU window: userspace can modify the buffer
+      between reads. The second read may see different data than the
+      first, bypassing validation applied to the first read.
+      snapshot the entire structure with a single copy_from_user().
+    severity: WARNING
+    languages: [c]
+    paths:
+      include:
+        - io_uring/
+        - net/
+        - drivers/
+        - fs/
+  - id: concurrent-proxy-user-ptr-double-use
+    patterns:
+      - pattern-either:
+          - pattern: |
+              {
+                ...
+                $FUNC1($SRC->$FIELD, ...);
+                ...
+                $FUNC2($SRC->$FIELD, ...);
+                ...
+              }
+      - pattern-inside: |
+          {
+            ...
+            copy_from_user(..., $SRC, ...);
+            ...
+          }
+    message: >
+      User-copied buffer field accessed in two function calls after
+      copy_from_user(). If the buffer is shared (SQE, io_uring ring),
+      userspace can modify the field between the two accesses.
+      Snapshot all needed fields into local variables at entry.
+    severity: INFO
+    languages: [c]
+    paths:
+      include:
+        - io_uring/
+        - net/

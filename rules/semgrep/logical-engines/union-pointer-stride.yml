@@ -1,0 +1,23 @@
+rules:
+  - id: logical-engine-pointer-array-index
+    patterns:
+      - pattern: |
+          $PTR[$IDX].$MEMBER
+      - pattern-inside: |
+          for (...) { ... }
+    message: >
+      Array access through a pointer inside a loop. When the pointer
+      targets a union with differently-sized members, sizeof(union)
+      determines the stride, which may not match sizeof(accessed member).
+      CVE-2023-35001 exploited union { u32; u16; } *d in nft_byteorder:
+      d[i].u16 strides by 4 bytes (sizeof union) instead of 2 bytes
+      (sizeof u16), causing OOB read/write.
+      Verify: stride == sizeof(accessed member), not sizeof container.
+    severity: WARNING
+    languages: [c]
+    paths:
+      include:
+        - net/netfilter/
+        - fs/
+        - drivers/
+        - sound/

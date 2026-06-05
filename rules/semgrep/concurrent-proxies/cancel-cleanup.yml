@@ -1,0 +1,19 @@
+rules:
+  - id: concurrent-proxy-cancel-cleanup-resource
+    patterns:
+      - pattern-either:
+          - pattern: io_kill_timeout(...)
+          - pattern: io_cancel_req(...)
+          - pattern: io_req_complete_defer(...)
+    message: >
+      Cancellation/cleanup function called. In io_uring, cleanup may
+      execute concurrently with in-flight operations. Verify that
+      resource references are invalidated before the cleanup completes,
+      and that in-flight operations cannot access the resource after
+      cancellation. CVE-2024-0582 exploited this class of bug in the
+      PBUF ring cleanup path.
+    severity: WARNING
+    languages: [c]
+    paths:
+      include:
+        - io_uring/

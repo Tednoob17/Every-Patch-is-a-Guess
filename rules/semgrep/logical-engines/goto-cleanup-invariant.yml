@@ -1,22 +1,17 @@
 rules:
   - id: logical-engine-goto-cleanup-invariant
     patterns:
-      - pattern: |
-          goto $LABEL;
+      - pattern-either:
+          - pattern: goto $LABEL;
       - pattern-inside: |
-          $FUNC(...) {
+          {
             ...
-            goto $LABEL;
-            ...
-            $LABEL:
-            ...
-            $FREE(...)
+            $FREE(...);
             ...
           }
     message: >
-      Error/cleanup path via goto. In Logical Engines, goto-based cleanup
-      is often written after the happy path and may miss state invariants
-      (e.g., not all resources freed, wrong generation check).
+      goto-based cleanup in function. In Logical Engines, cleanup paths
+      are written after the happy path and may miss state invariants.
       Audit: does cleanup maintain all invariants from all entry points?
     severity: INFO
     languages: [c]

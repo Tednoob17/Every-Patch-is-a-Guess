@@ -1,0 +1,12 @@
+# Find union pointer declarations with different-sized members
+# CVE-2023-35001 pattern: union { u32; u16; } *d where d[i] strides by 4 not 2
+#
+# Usage:
+#   weggli 'union { _; _; } *$ptr' net/netfilter/
+#
+# Check for array access patterns on union pointers:
+#   weggli '$ptr[$idx].$member' net/netfilter/nft_byteorder.c
+#
+# After a struct/union pointer fix, search for all other locations
+# using the same type:
+#   weggli '{ $ptr[$idx]; $ptr[$idx].$member; }' net/netfilter/

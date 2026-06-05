@@ -4,3 +4,6 @@ __pycache__/
 *.pyc
 .DS_Store
 *.log
+cross-kernel/linux-kernel/
+cross-kernel/freebsd/src/
+cross-kernel/xnu/src/
