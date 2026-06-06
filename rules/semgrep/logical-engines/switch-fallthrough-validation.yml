@@ -15,10 +15,10 @@ rules:
     languages: [c]
     paths:
       include:
-        - net/netfilter/
-        - kernel/
-        - fs/
-        - security/
+        - '**/net/netfilter/'
+        - '**/kernel/'
+        - '**/fs/'
+        - '**/security/'
   - id: logical-engine-mask-validation-only
     patterns:
       - pattern: |
@@ -32,4 +32,4 @@ rules:
     languages: [c]
     paths:
       include:
-        - net/netfilter/
+        - '**/net/netfilter/'

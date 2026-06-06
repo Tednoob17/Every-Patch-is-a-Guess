@@ -17,5 +17,5 @@ rules:
     languages: [c]
     paths:
       include:
-        - net/netfilter/nf_tables_api.c
-        - net/netfilter/nft_*.c
+        - '**/net/netfilter/nf_tables_api.c'
+        - '**/net/netfilter/nft_*.c'

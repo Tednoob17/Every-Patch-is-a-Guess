@@ -118,7 +118,7 @@ def main():
     elif os.path.isdir(args.path):
         # Walk directory and classify each .c file
         results = {}
-        for root, dirs, files in os.walk(args.path):
+        for root, _, files in os.walk(args.path):
             for fname in files:
                 if fname.endswith(".c"):
                     fpath = os.path.join(root, fname)

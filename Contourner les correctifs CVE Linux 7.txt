@@ -1,0 +1,184 @@
+
+[Speaker 2] (0:00 - 0:23)
+Aujourd'hui, on analyse le brouillon « Security is failure, the art of bypassing CVE fixes » prévu pour le numéro 73 de Phrack, qui teste une nouvelle taxonomie de faille sur Linux 7.0.11. Et on attaque direct, parce que un gros point noir pour moi, c'est la séparation vraiment trop abrupte entre la théorie des trois familles d'un côté et les outils de l'autre.
+
+[Speaker 1] (0:23 - 0:25)
+Ouais, ça casse complètement la progression logique en fait.
+
+[Speaker 2] (0:26 - 0:26)
+Exactement !
+
+[Speaker 1] (0:26 - 0:40)
+Parce que l'auteur introduit super bien ces concepts dans la section 2. Le moteur logique, l'oracle prédictif, le proxy concurrent, c'est brillant. Mais la faiblesse, c'est qu'après ça, on plonge dans des études de cas hyper denses.
+
+[Speaker 2] (0:41 - 0:42)
+C'est le mot, ouais, c'est étouffant !
+
+[Speaker 1] (0:42 - 1:00)
+Voilà, on se tape les sections 3 à 5 sur des trucs comme nf_tables ou le vérificateur eBPF, et ce n'est qu'à la section 6 qu'il sort enfin la méthodologie d'audit différentiel et les outils Semgrep et Weggli. Le lecteur risque juste de se noyer dans les spécificités des CVE avant même de piger comment appliquer le framework, quoi.
+
+[Speaker 2] (1:00 - 1:08)
+C'est l'impression que j'ai eue. C'est comme si on te donnait une carte au trésor et on passait dix pages à te décrire les trésors un par un.
+
+[Speaker 1] (1:08 - 1:10)
+Ouais, l'éclat des rubis, tout ça.
+
+[Speaker 2] (1:10 - 1:22)
+C'est ça. Et à la toute fin, on t'explique enfin comment lire la légende de la carte. C'est pas logique.
+
+Du coup, ma suggestion, ce serait de réorganiser ce flux. Il faut introduire la section 6 sur la boîte à outils beaucoup plus tôt.
+
+[Speaker 1] (1:22 - 1:29)
+Je suis carrément d'accord. Il faut la mettre juste après la présentation des familles ou même pendant. En gros, transformer ces études de cas en frais tutoriels.
+
+[Speaker 2] (1:29 - 1:37)
+Ouais, mais attends, je me fais l'avocat du diable deux secondes. Si on balance les règles Semgrep directes dans la section 2, on risque pas de créer une surcharge cognitive.
+
+[Speaker 1] (1:37 - 1:51)
+C'est un risque, oui. Mais la charge cognitive actuelle, où tu décortiques le code de NF_TABLES sans boussole, elle est bien pire, en fait. L'idée, concrètement, c'est de déplacer la section 6.2 sur l'audit différentiel vers la section 2.
+
+[Speaker 2] (1:51 - 1:52)
+Ok, je vois.
+
+[Speaker 1] (1:52 - 2:03)
+Et par exemple, quand il parle du sous-système NF_TABLES pour la CVE 2024-1085, au lieu de juste décrire le bug, il montre la règle Semgrep, isactivewithoutnext.yml en action.
+
+[Speaker 2] (2:04 - 2:04)
+Ah, super concret.
+
+[Speaker 1] (2:05 - 2:09)
+Exactement. Il montre comment l'outil attrape la régression structurelle en direct.
+
+[Speaker 2] (2:09 - 2:19)
+Donc, au lieu de dire voici ce qui a planté, on dit voici comment notre moteur logique repère la faille. Et on voit l'outil chercher les appels orphelins à nftise isactive.
+
+[Speaker 1] (2:19 - 2:30)
+C'est exactement ça. Et là, on a une autre faiblesse majeure sur le même registre. La relégation du dépôt GitHub au second plan prive vraiment l'article de preuves empiriques essentielles.
+
+[Speaker 2] (2:30 - 2:33)
+Ah mais grave. C'est relégué en notes de bas de page presque.
+
+[Speaker 1] (2:33 - 2:46)
+Oui, pour un papier qui vise Phrack et testé sur du Linux récent, le code, c'est roi. L'auteur dit vaguement qu'il y a un jeu de données de 60 CVE, des scripts, des POC, mais c'est passif. C'est juste dans l'intro et la conclusion, quoi.
+
+[Speaker 2] (2:46 - 2:59)
+Et ça donne un côté vachement théorique. Enfin, si on s'adresse au lectorat historique de Phrack, les mecs sont là pour compiler et tester. On risque pas de les frustrer si on cache le code dans un repo externe sans faire le lien direct avec ce qu'ils lisent.
+
+[Speaker 1] (2:59 - 3:10)
+Si, complément. La suggestion ici, c'est de tisser des références directes et actives vers le repo tout au long du papier. Faut ancrer la théorie dans du code vérifiable, tout de suite.
+
+[Speaker 2] (3:10 - 3:12)
+Et ça ressemblerait à quoi, concrètement ?
+
+[Speaker 1] (3:12 - 3:40)
+Eh bien, prend la section 5.5, quand il discute des limites de l'atténuation sur Io_ring. Au lieu de juste balancer sa théorie, il devrait donner une instruction explicite, genre aller dans le dépôt, lancer le module test-camaloc-cache.c. Ouais, pour qu'ils vérifient eux-mêmes le taux de collision de 100% avec le random Camaloc. Voilà.
+
+Et pareil pour le début, quand il annonce 85% de précision. Faut dire exactement où est le script Python d'évaluation dans la section 1 pour que le mec le lance sur sa machine.
+
+[Speaker 2] (3:40 - 3:51)
+C'est clair, faut que ça vive. Et en parlant de trucs qui arrivent trop tard, le positionnement de l'écosystème Windows en toute fin de papier donne l'impression d'un ajout de dernière minute, ce qui limite la portée universelle du framework.
+
+[Speaker 1] (3:51 - 3:54)
+C'est un de mes plus gros regrets sur ce draft.
+
+[Speaker 2] (3:54 - 3:58)
+Parce que l'article crie Linux sur tous les toits, jusqu'à la section 7.
+
+[Speaker 1] (3:58 - 4:04)
+Ouais, 6 sections de NF_TABLES, d'Io_ring, et soudain, pouf, la chaîne de certifs Kerberos de Windows.
+
+[Speaker 2] (4:04 - 4:14)
+En fait, si la promesse, c'est que la taxonomie est agnostique, et que, je cite, le modèle est l'arme, cette arme, elle ne devrait pas prouver sa polyvalence dès le début.
+
+[Speaker 1] (4:14 - 4:19)
+Complètement. Le lecteur qui cible MacOS Windows, il a lâché l'affaire à la section 3, tu sais.
+
+[Speaker 2] (4:20 - 4:20)
+C'est ça.
+
+[Speaker 1] (4:20 - 4:28)
+Donc ma suggestion, c'est de distribuer la validation inter-domaine beaucoup plus tôt. Intégrer Windows direct dans les définitions de la section 2.
+
+[Speaker 2] (4:28 - 4:30)
+Ah, genre mettre les exemples en parallèle.
+
+[Speaker 1] (4:31 - 4:42)
+Exactement. Concrètement, en section 2.1, quand il définit le moteur logique avec Apache Mina, il rajoute juste un paragraphe sur la machine à état de l'authentification Windows, la FSM.
+
+[Speaker 2] (4:43 - 4:44)
+Oh, ça c'est puissant. Les deux côte à côte.
+
+[Speaker 1] (4:44 - 4:52)
+Oui, et on peut faire pareil, section 5. Fusionner l'échec du proxy concurrent de Windows, tu sais, le bypass SMB vers HTTP.
+
+[Speaker 2] (4:52 - 4:53)
+Ah oui, le fameux.
+
+[Speaker 1] (4:53 - 5:01)
+Ouais, le mettre en parallèle direct avec les courses TOCTOU de Io_ring. Comme ça, la méthodologie prouve son universalité en temps réel.
+
+[Speaker 2] (5:01 - 5:11)
+C'est beaucoup plus percutant, mais alors ça soulève un autre souci de clarté. L'imbrication des analyses d'atténuation dans les études de cas brouille complètement la ligne directrice centrée sur la découverte.
+
+[Speaker 1] (5:11 - 5:13)
+Tu parles du fait qu'il s'étale sur les exploits ?
+
+[Speaker 2] (5:13 - 5:29)
+Ouais. Section 1.2, il nous promet, ce n'est pas un guide de développement d'exploits. Et derrière, paf, section 3.5, 4.7, 5.5, on a les tartines sur les contournements de KSLR, de CFI, de la randomisation SLUB.
+
+[Speaker 1] (5:30 - 5:32)
+C'est super intéressant, mais c'est hors sujet.
+
+[Speaker 2] (5:32 - 5:41)
+Bah oui, ça dilue le but principal qui est de chasser des jumeaux structurels. Est-ce qu'un recadrage strict, genre couper tout ça, rendrait pas le truc plus digeste ?
+
+[Speaker 1] (5:41 - 5:52)
+Alors couper, non, parce que l'exploitabilité reste cruciale pour évaluer une faille. Mais extraire, oui. Faut sortir ces réalités d'atténuation des études de cas pour les consolider ailleurs.
+
+[Speaker 2] (5:52 - 5:54)
+Ok, dans une section dédiée ?
+
+[Speaker 1] (5:54 - 6:03)
+Voilà. Ma suggestion concrète, c'est de créer une section 6.5 élargie, un truc genre triage. Séparer les candidats des exploits.
+
+[Speaker 2] (6:03 - 6:04)
+Ah, comme une scorecard.
+
+[Speaker 1] (6:05 - 6:14)
+Exactement. Prenons les arguments de la section 4.7 sur l'inutilité de KSLR dans la CVE eBPF. Au lieu d'en faire une digression, tu l'utilises comme critère de notation.
+
+[Speaker 2] (6:15 - 6:22)
+Donc tu trouves le jumeau non patché avec le moteur logique, et ensuite tu passes ton candidat dans cette section de triage pour voir si la mitigation bloque ou pas.
+
+[Speaker 1] (6:22 - 6:30)
+C'est ça. Le framework s'est retrouvé, la scorecard s'est réévaluée. Ça sépare proprement les concepts et ça respecte la promesse initiale de l'auteur.
+
+[Speaker 2] (6:31 - 6:37)
+C'est limpide. Bon, on arrive sur la fin de notre vue. Si on résume, d'abord avancer SEMGREP et Weggli pour rendre les études de cas actives.
+
+[Speaker 1] (6:37 - 6:42)
+Ensuite, intégrer organiquement les scripts du Repo gitHub pour que le lecteur teste lui-même.
+
+[Speaker 2] (6:42 - 6:45)
+Ouais, après prouver l'universalité du truc en mettant Windows dès la section 2.
+
+[Speaker 1] (6:45 - 6:49)
+Et enfin, regrouper toute l'analyse des mitigations dans une section de triage à part.
+
+[Speaker 2] (6:50 - 6:57)
+Super. Et du coup, avec ton œil de relectrice historique de Phrack, ayant vu toutes les publications du premier numéro jusqu'à aujourd'hui en 2025…
+
+[Speaker 1] (6:57 - 6:59)
+Et testé sur le dernier Kernel en plus.
+
+[Speaker 2] (6:59 - 7:03)
+Ouais. Quel est ton verdict pour ce papier, pour l'édition de 2026 ?
+
+[Speaker 1] (7:03 - 7:19)
+Franchement, c'est d'une qualité exceptionnelle. L'approche est brillante et s'inscrit totalement dans l'ADN des meilleurs articles de Phrack. S'il applique ces quelques ajustements structurels pour fluidifier le tout, ce draft a carrément l'étoffe pour être la pièce maîtresse du volume 73.
+
+[Speaker 2] (7:19 - 7:30)
+Je suis totalement de cet avis. Donc on invite chaleureusement l'auteur à nous soumettre sa version révisée. On a hâte de lire ça.
+
+Merci d'avoir suivi cette analyse détaillée et à la prochaine pour une nouvelle revue de code.
+

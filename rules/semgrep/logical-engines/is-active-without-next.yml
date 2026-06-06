@@ -12,4 +12,4 @@ rules:
     languages: [c]
     paths:
       include:
-        - net/netfilter/
+        - '**/net/netfilter/'

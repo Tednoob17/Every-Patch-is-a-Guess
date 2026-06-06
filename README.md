@@ -1,45 +1,99 @@
 # The Art of Bypassing CVE Fixes
 
-Companion repository for the Phrack paper by Ted "Tedsig42" Kouhouenou.
+Companion repository for the Phrack 73 paper by Ted "Tedsig42" Kouhouenou.
 
-**Thesis:** Kernel CVE fixes typically address one specific trigger without
-checking for structural twins in the same component. This repository contains
-the tools, rules, and data to systematically find those twins.
+Every kernel security patch encodes an assumption about where the next
+attack will come from. That assumption is almost always wrong. Across
+60 CVEs and three vulnerability families, the pattern is consistent:
+the patch closes the observed trigger but leaves structurally equivalent
+code paths unmodified. A fix for a use-after-free in nft_byteorder_eval()
+does not check nft_verdict_init(). A fix for scalar32_min_max_or() does
+not touch scalar32_min_max_and() or scalar32_min_max_xor(). A fix for
+io_uring's fixed buffer registration (rsrc.c) leaves pbuf rings (kbuf.c)
+fully exposed.
+
+This repository provides the tooling to find those gaps before an
+attacker does: 16 semgrep rules, 11 weggli patterns, ctags-based
+structural twin enumeration, a cross-family classifier, and patch-gap
+temporal analysis.
+
+## The Three Families
+
+Every bypass in our 60-CVE dataset maps to one of three architectural
+failure modes. Each family determines which seams to audit after a
+security patch:
+
+**Logical Engine** — Components that enforce state invariants across
+transactional boundaries (nf_tables, XFS, SELinux). Bug pattern: parallel
+state functions (activate/deactivate, create/destroy, abort/commit) that
+share object state but not enforcement logic. Abort and rollback handlers
+are the least-tested paths in any transactional system. Semgrep rules in
+`rules/semgrep/logical-engines/` detect goto-based cleanup invariants,
+refcount asymmetry, generation bitmask confusion (current vs next), and
+union pointer stride mismatches.
+
+**Predictive Oracle** — Components that model program state to predict
+safe execution (eBPF verifier, seccomp-BPF, KVM emulator, WASM validator).
+Bug pattern: the oracle tracks one dimension of state but not all. After
+a fix for an ALU32 bounds leak, the structurally equivalent sibling
+functions (AND, XOR) remain unbounded. Semgrep rules in
+`rules/semgrep/predictive-oracles/` detect 64-bit bounds used in 32-bit
+helpers, OR_NULL pointer arithmetic before null check, and imprecise
+register pruning that skips bounds comparison.
+
+**Concurrent Proxy** — Components that delegate work across trust
+boundaries via shared memory (io_uring, vhost-net, GPU submission, RDMA).
+Bug pattern: performance optimizations (async issue, zero-copy, lock
+avoidance) create parallel resource paths that share state but not
+enforcement. Semgrep rules in `rules/semgrep/concurrent-proxies/` detect
+multiple READ_ONCE(sqe->...) calls (TOCTOU windows), fdget/fget without
+matching fput/fdput on completion, and parallel resource registration
+paths.
+
+The classifier in `classifier/` maps any kernel source file to its
+dominant family (accuracy: 10/10 on source files) using 74 keyword
+patterns from `classifier/features/indicators.yaml`. The decision
+procedure (Section 6.1 of the paper) resolves multi-family components
+via Q1-Q3: shared memory takes priority over state enforcement.
 
 ## Repository Structure
 
 ```
-classifier/              Cross-family classifier (keyword-based)
-  classify.py            Classify any kernel source file or CVE description
-  features/indicators.yaml  74 indicator keywords with weights
+classifier/              Cross-family classifier
+  classify.py            Maps kernel source to Logical Engine /
+                         Predictive Oracle / Concurrent Proxy
+  features/indicators.yaml  74 weighted keyword patterns
 
-cross-kernel/            FreeBSD and XNU source trees (for cross-domain work)
+cross-kernel/            Vendored FreeBSD and XNU source trees
+                         (for cross-domain validation)
 
-paper/                   Paper text (Phrack format, 76 cols)
+paper/                   Paper text (Phrack 76-col format)
 
-patch-gap/               Temporal analysis of CVE fix → bypass gaps
-  scripts/track_backport_delay.py  Compute patch gap for each CVE pair
+patch-gap/               Temporal analysis
+  scripts/track_backport_delay.py  Compute bypass gap per CVE pair
 
 rules/
-  semgrep/               16 rules (3 families × 4-6 rules each)
+  semgrep/               16 rules across 3 families
   weggli/                11 pattern files for weggli 0.2.4
 
 validation/
-  dataset.csv            60 CVEs classified by family
+  dataset.csv            60 CVEs classified by family with patch commits
   findings.md            Tool output summary against Linux 7.1.0-rc1
-  precision_recall.md    Classifier accuracy: 10/10 on source files
-  run_validation.py      Automated validation runner
-  scripts/               Shell scripts + kmalloc collision tests
-    test_kmalloc_collision.c  Userspace sim of RANDOM_KMALLOC_CACHES
+  precision_recall.md    Classifier validation (10/10 source, 12/12 CVEs)
+  run_validation.py      Automated precision/recall runner
+  scripts/               Shell, C test, and kernel module sources
+    test_kmalloc_collision.c  Userspace simulation: io_uring flood vs
+                              CONFIG_RANDOM_KMALLOC_CACHES collision test
     test_kmalloc_cache.c      Kernel module for on-system verification
-  kernel-7.1.0-rc1/      Detailed per-family findings
-  results/               Per-case-study validation reports
-    07-kmalloc-collision.md  Verified: flood defeats random kmalloc caches
+  kernel-7.1.0-rc1/      Detailed per-family findings on 7.1.0-rc1
+  results/               Per-case-study validation reports (cases 1-7)
+    07-kmalloc-collision.md  Verified: io_uring flood delivers
+                              P(collision) = 1.0 against 16-slot caches
 ```
 
 ## Prerequisites
 
-- Linux kernel source tree (any recent version, >=6.5)
+- Linux kernel source tree (>=6.5)
 - `semgrep >= 1.60` (for YAML rules)
 - `weggli >= 0.2.4` (for .wg pattern files)
 - `ctags >= 5.9` (Universal Ctags, for function enumeration)
@@ -49,17 +103,17 @@ validation/
 
 ```bash
 # Classify a kernel component
-python3 classifier/classify.py linux-source/net/netfilter/nf_tables_api.c
+python3 classifier/classify.py path/to/linux/net/netfilter/nf_tables_api.c
 
-# Run semgrep rules against a kernel tree
+# Run all semgrep rules against target subsystems
 semgrep --config rules/semgrep/logical-engines/ \
   --config rules/semgrep/predictive-oracles/ \
   --config rules/semgrep/concurrent-proxies/ \
-  path/to/linux-source/net/netfilter/ path/to/linux-source/kernel/bpf/ \
-  path/to/linux-source/io_uring/
+  path/to/linux/net/netfilter/ path/to/linux/kernel/bpf/ \
+  path/to/linux/io_uring/
 
-# Find structural twin functions
-ctags -R path/to/linux-source/net/netfilter/ && grep 'nft_setelem_' tags
+# Find structural twin functions via ctags
+ctags -R path/to/linux/net/netfilter/ && grep 'nft_setelem_' tags
 
 # Compute patch gaps
 python3 patch-gap/scripts/track_backport_delay.py --all

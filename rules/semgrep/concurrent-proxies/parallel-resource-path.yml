@@ -17,7 +17,7 @@ rules:
     languages: [c]
     paths:
       include:
-        - io_uring/
+        - '**/io_uring/'
   - id: concurrent-proxy-parallel-resource-cleanup
     patterns:
       - pattern-either:
@@ -36,4 +36,4 @@ rules:
     languages: [c]
     paths:
       include:
-        - io_uring/
+        - '**/io_uring/'

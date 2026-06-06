@@ -13,4 +13,4 @@ rules:
     languages: [c]
     paths:
       include:
-        - kernel/bpf/
+        - '**/kernel/bpf/'
