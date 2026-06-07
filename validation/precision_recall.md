@@ -75,10 +75,10 @@ the canonical source file), the 62-CVE dataset achieves:
 
 | Subsystem | CVEs | Mode | Correct | Accuracy |
 |-----------|------|------|---------|:--------:|
-| netfilter | 16 | source file (nf_tables_api.c) | 16 | 100 % |
-| bpf | 22 | source file (verifier.c) | 22 | 100 % |
+| netfilter | 15 | source file (nf_tables_api.c) | 15 | 100 % |
+| bpf | 29 | source file (verifier.c) | 29 | 100 % |
 | io_uring | 8 | source file (io_uring.c) | 8 | 100 % |
-| apache_mina | 3 | CSV notes text | 2 | 66.7 % |
+| apache_mina | 3 | CSV notes text | 0 | 0.0 % |
 | windows_kerberos | 5 | CSV notes text | 0 | 0.0 % |
 | freebsd_dhclient | 1 | CSV notes text | 1 | 100 % |
 | freebsd_nfs | 1 | CSV notes text | 0 | 0.0 % |

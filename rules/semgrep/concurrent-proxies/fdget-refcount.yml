@@ -6,8 +6,9 @@ rules:
           - pattern: fget($FD)
     message: >
       fdget()/fget() in io_uring. File references must have a matching
-      fdput()/fput() on all completion paths. CVE-2021-20226 exploited
-      missing fdput in IORING_OP_CLOSE.
+      fdput()/fput() on all completion paths. CVE-2021-20226's root
+      cause was a missing files_struct refcount in io_grab_files()
+      causing fdget() to skip atomic refcounting.
       Audit: trace each fdget/fget to its corresponding put.
     severity: WARNING
     languages: [c]

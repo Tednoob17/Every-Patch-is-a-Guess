@@ -7,7 +7,7 @@ CVE-2020-27194,bpf,predictive_oracle,5b9fbeb75b6a,TRUE,CVE-2021-3490,scalar32_mi
 CVE-2021-3490,bpf,predictive_oracle,049c4e13714e,FALSE,,scalar32_min_max_and/xor same class of bug
 CVE-2022-23222,bpf,predictive_oracle,64620e0a1e71,TRUE,CVE-2023-2163,Missing precision tracking for stack slots
 CVE-2023-2163,bpf,predictive_oracle,71b547f56124,FALSE,,Pruning state comparison bypass
-CVE-2021-20226,io_uring,concurrent_proxy,710c2bfb6647,TRUE,CVE-2021-3491,Refcount underflow in io_uring
+CVE-2021-20226,io_uring,concurrent_proxy,0f2122045b94,TRUE,CVE-2021-3491,Refcount underflow in io_uring
 CVE-2021-3491,io_uring,concurrent_proxy,d1f82808877b,FALSE,,Buffer truncation via registered buffer
 CVE-2023-2598,io_uring,concurrent_proxy,776617db78c6,TRUE,CVE-2024-0582,Buffer registration race
 CVE-2024-0582,io_uring,concurrent_proxy,c392cbecd8ec,FALSE,,Buffer ring UAF release

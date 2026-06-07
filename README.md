@@ -73,7 +73,7 @@ python3 patch-gap/scripts/track_backport_delay.py --all
 
 ## Paper
 
-`paper/the-art-of-bypassing-cve-fixes-v11.txt` — 6,589 words / 1,229 lines.
+`paper/the-art-of-bypassing-cve-fixes.txt` — 6,589 words / 1,229 lines.
 Formatted per Phrack CFP (76 columns, Monospace).
 
 ## License

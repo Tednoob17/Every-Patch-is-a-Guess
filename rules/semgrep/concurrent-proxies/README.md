@@ -10,7 +10,7 @@ Targets: io_uring, vhost-net, GPU submission, V4L2, RDMA, AF_XDP, vhost-user.
 | `cancel-cleanup` | CVE-2024-0582 | io_kill_timeout/io_cancel_req/io_req_complete_defer calls |
 | `register-unregister-symmetry` | CVE-2024-0582 | io_unpin_pages/io_free_page_table cleanup without completion tracking |
 | `parallel-resource-path` | CVE-2023-2598, CVE-2024-0582 | Parallel buffer mechanisms (fixed buf vs PBUF ring) |
-| `fdget-refcount` | CVE-2021-20226 | fdget() without matching fdput()/fput() in async paths |
+| `fdget-refcount` | CVE-2021-20226 | fdget()/fget() calls — async file refcount lifecycle auditing |
 | `multiple-user-copy` | TOCTOU general | Two+ copies from same userspace buffer in one function |
 
 ## Seams to audit

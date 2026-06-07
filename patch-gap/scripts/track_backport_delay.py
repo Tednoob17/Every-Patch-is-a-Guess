@@ -90,7 +90,7 @@ KNOWN_CVES = {
     },
     # Concurrent Proxies (io_uring)
     "CVE-2021-20226": {
-        "fix_commit": "710c2bfb6647",
+        "fix_commit": "0f2122045b94",
         "fix_date": "2020-06-28",
         "bypass_cve": "CVE-2021-3491",
         "bypass_commit": "d1f82808877b",

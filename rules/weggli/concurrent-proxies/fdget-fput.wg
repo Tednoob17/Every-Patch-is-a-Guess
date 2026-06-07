@@ -1,5 +1,6 @@
 # Find fdget() without matching fput() in same scope
-# CVE-2021-20226 pattern: missing fdput in io_uring async paths
+# Related to CVE-2021-20226: io_grab_files() omitted files_struct
+# refcount, making fdget() skip atomic refcounting via fast path.
 #
 # Usage:
 #   weggli '{ fdget(_); ... -fdput; }' io_uring/  (PROBLEM: no neg in weggli)
