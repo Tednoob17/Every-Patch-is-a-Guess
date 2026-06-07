@@ -38,6 +38,7 @@ def find_unpaired(src_dir, pat_a, pat_b):
             func_start = 0
             has_a = False
             has_b = False
+            entered_function = False
 
             for i, raw in enumerate(lines):
                 stripped = raw.strip()
@@ -67,12 +68,16 @@ def find_unpaired(src_dir, pat_a, pat_b):
 
                 brace += n_open - n_close
 
-                if brace <= 0 and func_name is not None:
+                if brace > 0 and func_name is not None:
+                    entered_function = True
+
+                if brace <= 0 and func_name is not None and entered_function:
                     if has_a and not has_b:
                         results.append((fpath, func_start, func_name))
                     has_a = False
                     has_b = False
                     func_name = None
+                    entered_function = False
                     brace = 0
 
     return results

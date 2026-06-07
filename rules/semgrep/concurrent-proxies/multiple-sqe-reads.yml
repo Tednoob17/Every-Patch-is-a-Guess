@@ -17,4 +17,4 @@ rules:
           }
     paths:
       include:
-        - '**/io_uring/'
+        - io_uring/

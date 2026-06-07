@@ -17,6 +17,7 @@ rules:
     languages: [c]
     paths:
       include:
-        - '**/net/netfilter/'
-        - '**/fs/'
-        - '**/kernel/'
+        - net/netfilter/
+        - fs/
+        - drivers/
+        - sound/

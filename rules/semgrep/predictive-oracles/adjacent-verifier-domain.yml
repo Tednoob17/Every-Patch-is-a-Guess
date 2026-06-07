@@ -19,7 +19,7 @@ rules:
     languages: [c]
     paths:
       include:
-        - '**/kernel/bpf/'
+        - kernel/bpf/
   - id: predictive-oracle-is-branch-taken-pruning
     patterns:
       - pattern: is_branch_taken(...)
@@ -33,7 +33,7 @@ rules:
     languages: [c]
     paths:
       include:
-        - '**/kernel/bpf/'
+        - kernel/bpf/
   - id: predictive-oracle-jit-backend-opcode
     patterns:
       - pattern-either:

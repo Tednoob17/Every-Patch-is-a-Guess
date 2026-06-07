@@ -11,4 +11,4 @@ rules:
       - pattern: nft_setelem_catchall_deactivate(...)
     paths:
       include:
-        - '**/net/netfilter/'
+        - net/netfilter/

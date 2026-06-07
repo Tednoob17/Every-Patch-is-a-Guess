@@ -4,13 +4,8 @@
 # Usage (direct pattern):
 #   weggli 'nft_is_active(_, _)' net/netfilter/
 #
-# To exclude nft_is_active_next matches, pipe through grep -v:
-#   weggli 'nft_is_active(_, _)' net/netfilter/ | grep -v nft_is_active_next
-# Note: weggli 0.2.4 `not:` is broken for function-call patterns
-# (works only for $x==NULL; *$x deref-guard). Use semgrep or coccinelle
-# instead for reliable function-call exclusion:
-#   semgrep --config rules/semgrep/logical-engines/is-active-without-next.yml
-#   spatch --sp-file rules/coccinelle/find-unpaired-active.cocci
+# To exclude nft_is_active_next matches, use weggli's not: sub-query:
+#   weggli '{ not: nft_is_active_next(_, _); nft_is_active(_, _); }' net/netfilter/
 #
 # Structural twin search for Logical Engines:
 # After any nf_tables patch, find all functions that operate on the

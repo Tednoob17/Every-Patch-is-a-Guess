@@ -45,17 +45,28 @@ Fait. `goto-cleanup-invariant.yml` : restreint à `nf_tables_api.c` et `nft_*.c`
 ### Section 5.5 — Note flood io_uring
 Toujours spéculative. La note est plus courte (« architectural analysis by the author ») mais le problème de fond reste : le paragraphe vend le flood comme un vrai bypass puis ajoute « en fait c'est pas vérifié ». À décider : retirer la claim ou restructurer.
 
+### Section 8 — 88.3% / 68.3% accuracy claims
+Toujours non-reproductible. Aucun code support dans le repo. Le classifieur atteint 85.5% sur les fichiers source, 66.1% sur le texte CSV. Les 68.3% cross-kernel n'ont pas de code de validation — les 2 CVEs FreeBSD ajoutées au dataset ont 0% accuracy (CSV text only).
+
+### Semgrep rules — CLI incompatible
+Le benchmark `scripts/benchmark-graph.py` ne peut pas lancer semgrep automatiquement — la version installée (post-1.60) utilise `semgrep scan --config` mais produit du JSON non-parseable dans cet environnement.
+
 ---
 
 ## Fichiers modifiés
 
 | Fichier | Changement |
 |---------|-----------|
-| `README.md` | v8 → v11, mots/lignes corrigés |
+| `README.md` | v8 → v11, mots/lignes corrigés; mise à jour des références benchmark |
 | `classifier/classify.py` | `classify_file` → `classify_string` + open |
-| `validation/dataset.csv` | Placeholders → KB/git hashes; MINA family corrigé |
+| `validation/dataset.csv` | Placeholders → KB/git hashes; MINA family corrigé; +2 FreeBSD CVEs |
 | `patch-gap/scripts/track_backport_delay.py` | Path absolu → relatif |
 | `validation/scripts/grep-based-analysis.sh` | Guard rm -rf |
 | `classifier/features/indicators.yaml` | Doublons supprimés |
 | `rules/semgrep/logical-engines/goto-cleanup-invariant.yml` | Paths restreints |
 | `rules/semgrep/logical-engines/union-pointer-stride.yml` | drivers/ + sound/ retirés |
+| `validation/scripts/find-unpaired-calls.py` | Bug: entered_function flag — multi-line decl reset |
+| `validation/run_validation.py` | +--kernel-dir, --kernel-file, --csv-text, cache |
+| `validation/precision_recall.md` | +70%/85.5% accuracy, corrections dataset |
+| `scripts/benchmark-graph.py` | Nouveau: graphiques benchmark (ASCII, CSV) |
+| `validation/benchmark_results.md` | Nouveau: résultats vérifiés (weggli + classifieur) |

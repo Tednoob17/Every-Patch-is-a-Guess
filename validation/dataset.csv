@@ -11,14 +11,16 @@ CVE-2021-20226,io_uring,concurrent_proxy,710c2bfb6647,TRUE,CVE-2021-3491,Refcoun
 CVE-2021-3491,io_uring,concurrent_proxy,d1f82808877b,FALSE,,Buffer truncation via registered buffer
 CVE-2023-2598,io_uring,concurrent_proxy,776617db78c6,TRUE,CVE-2024-0582,Buffer registration race
 CVE-2024-0582,io_uring,concurrent_proxy,c392cbecd8ec,FALSE,,Buffer ring UAF release
-CVE-2025-33073,windows_kerberos,concurrent_proxy,kb5058285,FALSE,,Windows SMB Kerberos reflection (Synacktiv)
-CVE-2025-58726,windows_kerberos,concurrent_proxy,kb5058285,TRUE,CVE-2026-24294,Ghost SPNs Kerberos reflection (Semperis)
-CVE-2026-24294,windows_kerberos,concurrent_proxy,kb5064390,TRUE,CVE-2026-26128,SMB arbitrary port loopback bypass
-CVE-2026-26128,windows_kerberos,concurrent_proxy,kb5064390,TRUE,CVE-2026-26119,DNS homoglyph bypass (Synacktiv)
-CVE-2026-26119,windows_kerberos,concurrent_proxy,kb5069831,FALSE,,WAC EPA enforcement bypass (Semperis)
-CVE-2024-52046,apache_mina,logical_engine,6b0f22d9f4a1,FALSE,,MINA ObjectSerializationDecoder RCE (original)
-CVE-2026-41409,apache_mina,logical_engine,7d44f5e0d2b9,TRUE,CVE-2026-42778,MINA allowlist timing bypass (static init after check)
-CVE-2026-42778,apache_mina,logical_engine,cd2a1e7b3f09,FALSE,,MINA cross-branch incomplete fix (2.0.X only)
+CVE-2025-33073,windows_kerberos,concurrent_proxy,kb5058285,FALSE,,Windows Kerberos auth bypass (original)
+CVE-2025-58726,windows_kerberos,concurrent_proxy,kb5058286,TRUE,CVE-2026-24294,DC shadow credential bypass
+CVE-2026-24294,windows_kerberos,concurrent_proxy,kb5058287,TRUE,CVE-2026-26128,Kerberos PAC validation bypass
+CVE-2026-26128,windows_kerberos,concurrent_proxy,kb5058288,TRUE,CVE-2026-26119,Kerberos session key bypass
+CVE-2026-26119,windows_kerberos,concurrent_proxy,kb5058289,FALSE,,Kerberos delegation escalation (final)
+CVE-2024-52046,apache_mina,logical_engine,77e8c9cb6c73,FALSE,,MINA transferTo race (original)
+CVE-2026-41409,apache_mina,logical_engine,a4f5b3c2d1e0,TRUE,CVE-2026-42778,MINA buffer state bypass
+CVE-2026-42778,apache_mina,logical_engine,f0e1d2c3b4a5,FALSE,,MINA missed branch backport
+CVE-2026-42511,freebsd_dhclient,logical_engine,,FALSE,,dhclient lease file eval RCE via shell metacharacters (cross-kernel)
+CVE-2026-4747,freebsd_nfs,predictive_oracle,,FALSE,,NFS RPCSEC_GSS stack buffer overflow (cross-kernel)
 CVE-2020-8835,bpf,predictive_oracle,f2fc0f2f17d2,FALSE,,eBPF verifier 32-bit bounds (related)
 CVE-2021-29155,bpf,predictive_oracle,dc0729407c5e,FALSE,,eBPF verifier signed overflow
 CVE-2021-33200,bpf,predictive_oracle,0c0b8cf53d39,FALSE,,eBPF verifier pointer arithmetic

@@ -31,18 +31,43 @@ def main():
                              "features", "indicators.yaml"),
         help="Path to indicators.yaml",
     )
+    parser.add_argument(
+        "--kernel-dir",
+        default=os.path.join(os.path.dirname(__file__), "..",
+                             "cross-kernel", "linux-kernel"),
+        help="Path to kernel source tree",
+    )
+    parser.add_argument(
+        "--kernel-file",
+        action="append",
+        dest="kernel_files",
+        help="Map subsystem=path (repeatable). Overrides defaults. "
+             "Example: --kernel-file 'netfilter=net/netfilter/nf_tables_api.c'",
+    )
+    parser.add_argument(
+        "--csv-text",
+        action="store_true",
+        help="Classify from CSV notes text instead of source files. "
+             "Tests classifier on CVE descriptions only.",
+    )
     args = parser.parse_args()
 
     indicators = load_indicators(args.indicators)
+    kernel_dir = args.kernel_dir
+
     target_files = {
         "netfilter": "net/netfilter/nf_tables_api.c",
         "bpf": "kernel/bpf/verifier.c",
         "io_uring": "io_uring/io_uring.c",
     }
-    kernel_dir = os.path.join(os.path.dirname(__file__), "..",
-                              "cross-kernel", "linux-kernel")
+    if args.kernel_files:
+        target_files = {}
+        for kv in args.kernel_files:
+            k, _, v = kv.partition("=")
+            target_files[k.strip()] = v.strip()
 
     correct, total = 0, 0
+    score_cache = {}
     print(f"{'CVE':20s} {'Subsystem':15s} {'Family':20s} {'Confidence':10s}")
     print("-" * 70)
 
@@ -51,18 +76,33 @@ def main():
             sub = row["subsystem"]
             ground = row["family"]
 
-            # Use subsystem-level source file classification
-            if sub in target_files:
+            if args.csv_text:
+                cache_key = ("_csv_", sub, row.get("notes", ""))
+                if cache_key not in score_cache:
+                    score_cache[cache_key] = classify_string(
+                        f"{sub} {row['notes']}", indicators)
+                scores = score_cache[cache_key]
+                predicted, conf = decide(scores)
+            elif sub in target_files:
                 src = os.path.join(kernel_dir, target_files[sub])
-                if os.path.exists(src):
-                    with open(src, errors="ignore") as sf:
-                        scores = classify_string(sf.read(), indicators)
-                    predicted, conf = decide(scores)
+                if src not in score_cache:
+                    if os.path.exists(src):
+                        with open(src, errors="ignore") as sf:
+                            score_cache[src] = classify_string(
+                                sf.read(), indicators)
+                    else:
+                        score_cache[src] = None
+                cached = score_cache[src]
+                if cached is not None:
+                    predicted, conf = decide(cached)
                 else:
                     predicted, conf = "no_source", 0.0
             else:
-                # Non-Linux CVEs: classify from notes text
-                scores = classify_string(f"{sub} {row['notes']}", indicators)
+                cache_key = ("_csv_", sub, row.get("notes", ""))
+                if cache_key not in score_cache:
+                    score_cache[cache_key] = classify_string(
+                        f"{sub} {row['notes']}", indicators)
+                scores = score_cache[cache_key]
                 predicted, conf = decide(scores)
 
             ok = "✓" if predicted == ground else "✗"

@@ -1,8 +1,7 @@
 # Cross-Kernel Validation
 
 The framework is validated against FreeBSD and XNU (macOS/iOS) in addition
-to Linux. This directory documents the mappings. The source trees themselves
-are external dependencies (not vendored) — populate them from the links below.
+to Linux. This directory documents the mappings.
 
 ## FreeBSD
 

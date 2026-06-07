@@ -118,12 +118,11 @@ def main():
     elif os.path.isdir(args.path):
         # Walk directory and classify each .c file
         results = {}
-        for root, _, files in os.walk(args.path):
+        for root, dirs, files in os.walk(args.path):
             for fname in files:
                 if fname.endswith(".c"):
                     fpath = os.path.join(root, fname)
-                    with open(fpath, errors="ignore") as f:
-                        scores = classify_string(f.read(), indicators)
+                    scores = classify_file(fpath, indicators)
                     family, conf = decide(scores, args.threshold)
                     results[fpath] = (family, conf, scores)
         # Show summary

@@ -23,7 +23,7 @@ rules:
     languages: [c]
     paths:
       include:
-        - '**/kernel/bpf/'
+        - kernel/bpf/
     # NOTE: In kernel 7.1-rc1 this pattern returns NO findings
     # because the original bug (using 64-bit smin_value/umin_value
     # in scalar32_* functions) has been fixed. The rule is correct;
