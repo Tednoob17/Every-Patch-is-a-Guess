@@ -34,3 +34,4 @@ weggli 'nft_is_active(_, _)' net/netfilter/nf_tables_api.c
 
 # Find all user-controlled numeric fields in nf_tables
 semgrep --pattern 'data->verdict.code' net/netfilter/
+```

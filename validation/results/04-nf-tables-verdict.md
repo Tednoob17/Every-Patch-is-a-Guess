@@ -1,4 +1,4 @@
-# Case 4: nf_tables Verdict Domain — CVE-2023-35001 → CVE-2024-1086
+# Case 4: nf_tables Verdict Domain -- CVE-2023-35001 -> CVE-2024-1086
 
 ## Family: Logical Engine
 
@@ -22,7 +22,7 @@ The union { u32; u16; } * stride is 4 bytes (sizeof(union)), not 2 bytes
 
 ## Framework Pattern: Isolated Call-Site Validation
 
-Both bugs share no code path — they share a design pattern where numeric
+Both bugs share no code path -- they share a design pattern where numeric
 input from userspace is validated under an incomplete predicate at a single
 call site.
 

@@ -105,7 +105,7 @@ def main():
                 scores = score_cache[cache_key]
                 predicted, conf = decide(scores)
 
-            ok = "✓" if predicted == ground else "✗"
+            ok = "OK" if predicted == ground else "KO"
             print(f"{row['CVE']:20s} {sub:15s} {predicted:20s} {conf:.2f}    {ok}")
             total += 1
             if predicted == ground:

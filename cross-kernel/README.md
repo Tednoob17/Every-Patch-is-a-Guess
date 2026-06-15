@@ -19,7 +19,7 @@ lease file is then sourced by `dhclient-script` via `eval`, achieving RCE
 as root.
 
 **Framework classification:** Logical Engine — the lease lifecycle has a gap:
-DHCP parsing → lease file writing → shell eval. The "abort path" (what if
+DHCP parsing → lease file writing --> shell eval. The "abort path" (what if
 the DHCP field contains shell metacharacters?) is missing.
 
 **Detection:**
@@ -60,9 +60,9 @@ rg -n 'strcpy\|strcat\|sprintf' sys/fs/nfs/
 
 | Family | Component | Bug Pattern | Example |
 |--------|-----------|-------------|---------|
-| Concurrent Proxy | IOKit IOUserClient | Userland-kernel shared memory → TOCTOU | — |
-| Concurrent Proxy | Mach IPC | mach_msg: port naming vs dereference race | — |
-| Predictive Oracle | BSD network mbuf | mtod() conversions without size tracking | — |
+| Concurrent Proxy | IOKit IOUserClient | Userland-kernel shared memory -> TOCTOU | -- |
+| Concurrent Proxy | Mach IPC | mach_msg: port naming vs dereference race | -- |
+| Predictive Oracle | BSD network mbuf | mtod() conversions without size tracking | -- |
 
 ### IOKit: IOUserClient (Concurrent Proxy)
 
@@ -86,7 +86,7 @@ weggli 'copyin(_, _, _)' iokit/
 ### Mach IPC (Concurrent Proxy)
 
 Mach messages are passed through shared memory. Port naming, dereferencing,
-and message processing happen in separate steps — a classic TOCTOU window.
+and message processing happen in separate steps -- a classic TOCTOU window.
 
 **Detection:**
 ```bash

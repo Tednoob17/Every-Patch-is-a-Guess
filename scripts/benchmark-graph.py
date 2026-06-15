@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""benchmark-graph.py — produce benchmark visualizations from analysis output.
+"""benchmark-graph.py -- produce benchmark visualizations from analysis output.
 
 Generates:
   1. ASCII bar charts (terminal-friendly, no external dependencies)
@@ -196,7 +196,7 @@ def main():
     timeout = args.timeout
 
     print("=" * 60)
-    print("  Vulnerability Research Framework — Benchmark")
+    print("  Vulnerability Research Framework -- Benchmark")
     print("=" * 60)
 
     # 1. Semgrep findings

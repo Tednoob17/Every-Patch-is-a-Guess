@@ -1,4 +1,4 @@
-# CVE Mappings — Validated Against the Framework
+# CVE Mappings -- Validated Against the Framework
 
 This directory documents how the three-family framework maps to real-world
 CVEs. Each case study from the paper is documented with:
@@ -23,9 +23,9 @@ CVEs. Each case study from the paper is documented with:
 
 | Original CVE | Bypass CVE | Family | Ecosystem |
 |-------------|-----------|--------|-----------|
-| CVE-2025-33073 | CVE-2025-58726 → CVE-2026-26119 | Concurrent Proxy + Logical Engine | Windows Kerberos |
+| CVE-2025-33073 | CVE-2025-58726 -> CVE-2026-26119 | Concurrent Proxy + Logical Engine | Windows Kerberos |
 | CVE-2025-23084 | CVE-2025-27210 + UNC bypass | Predictive Oracle | Node.js |
-| CVE-2024-52046 | CVE-2026-41409 → CVE-2026-42778 | Logical Engine | Apache MINA |
+| CVE-2024-52046 | CVE-2026-41409 -> CVE-2026-42778 | Logical Engine | Apache MINA |
 
 ## Additional CVEs Found via Framework
 

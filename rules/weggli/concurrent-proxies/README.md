@@ -11,7 +11,7 @@
 
 ## Usage
 
-```bash
+```
 # TOCTOU: multiple SQE reads
 weggli '{ READ_ONCE($sqe->_); READ_ONCE($sqe->_); }' io_uring/
 

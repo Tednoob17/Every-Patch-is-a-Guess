@@ -1,4 +1,4 @@
-# Case 1: nf_tables GC Race — CVE-2023-4244 → CVE-2024-1085
+# Case 1: nf_tables GC Race -- CVE-2023-4244 -> CVE-2024-1085
 
 ## Family: Logical Engine
 

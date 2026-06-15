@@ -15,13 +15,13 @@ classifier/              Cross-family classifier (keyword-based)
 
 cross-kernel/            FreeBSD and XNU source trees (for cross-domain work)
 
-paper/                   Paper text (Phrack format, 76 cols)
+paper/                   Paper text
 
-patch-gap/               Temporal analysis of CVE fix → bypass gaps
+patch-gap/               Temporal analysis of CVE fix -> bypass gaps
   scripts/track_backport_delay.py  Compute patch gap for each CVE pair
 
 rules/
-  semgrep/               10 rules (3 families × 3-4 rules each)
+  semgrep/               10 rules (3 families x 3-4 rules each)
   weggli/                7 pattern files for weggli 0.2.4
 
 validation/
@@ -73,9 +73,4 @@ python3 patch-gap/scripts/track_backport_delay.py --all
 
 ## Paper
 
-`paper/the-art-of-bypassing-cve-fixes.txt` — 6,589 words / 1,229 lines.
-Formatted per Phrack CFP (76 columns, Monospace).
-
-## License
-
-GNU General Public License v2.0 — see LICENSE.
+`paper/the-art-of-bypassing-cve-fixes.txt`

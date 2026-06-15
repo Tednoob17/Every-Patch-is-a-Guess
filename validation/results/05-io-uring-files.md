@@ -1,4 +1,4 @@
-# Case 5: io_uring File Refcount — CVE-2021-20226 → CVE-2021-3491
+# Case 5: io_uring File Refcount -- CVE-2021-20226 -> CVE-2021-3491
 
 ## Family: Concurrent Proxy
 

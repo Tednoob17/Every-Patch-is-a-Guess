@@ -27,7 +27,7 @@ Two approaches:
 - Loadable module that reads `random_kmalloc_seed` (exported symbol)
 - Allocates from 8 different call sites
 - Detects actual cache collisions via `virt_to_head_page()` comparison
-  (two allocations on the same slab page → same random cache)
+  (two allocations on the same slab page -> same random cache)
 - Build: `make -C /lib/modules/$(uname -r)/build M=$(PWD) modules`
 - Load: `sudo insmod test_kmalloc_cache.ko && dmesg`
 

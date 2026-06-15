@@ -70,5 +70,5 @@ rm -f tags 2>/dev/null
 
 echo ""
 echo "============================================"
-echo "  Analysis complete                        "
+echo "  Analysis complete                         "
 echo "============================================"

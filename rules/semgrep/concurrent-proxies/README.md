@@ -36,3 +36,4 @@ weggli 'IORING_REGISTER_$(op)' io_uring/
 
 # Find fast paths added recently
 git log --all --since="2024-01-01" --grep="fast path\|optimize\|avoid lock" -- io_uring/
+```

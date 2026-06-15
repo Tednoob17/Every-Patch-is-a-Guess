@@ -1,4 +1,4 @@
-# Validation Findings — Linux 7.1.0-rc1
+# Validation Findings -- Linux 7.1.0-rc1
 
 **Note:** Results are specific to Linux 7.1.0-rc1 (commit a8e7ef3ce).
 Line numbers and counts may differ in other kernel versions. The patterns
@@ -7,7 +7,7 @@ themselves are architecture-level and persist across versions.
 The framework was validated against Linux 7.1.0-rc1. All three families
 produce actionable results that confirm the paper's thesis.
 
-## 1. Logical Engines — nf_tables
+## 1. Logical Engines -- nf_tables
 
 ### Finding: nft_is_active() without _next (CVE-2024-1085 pattern)
 
@@ -61,7 +61,7 @@ scalar32_min_max_xor     scalar32_min_max_lsh     scalar32_min_max_rsh
 scalar32_min_max_arsh    __scalar32_min_max_lsh
 ```
 
-**Each is a potential scatter target** — if one has a bounds bug, the
+**Each is a potential scatter target** -- if one has a bounds bug, the
 others may share the same flaw (as happened with OR→AND/XOR).
 
 **Detection:** `rg -n 'scalar32_min_max' kernel/bpf/verifier.c`
@@ -74,7 +74,7 @@ arithmetic bypass.
 
 **Detection:** `rg -n 'OR_NULL' kernel/bpf/ --include='*.c'`
 
-## 3. Concurrent Proxies — io_uring
+## 3. Concurrent Proxies -- io_uring
 
 ### Finding: SQE Field TOCTOU Windows
 

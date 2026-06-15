@@ -1,4 +1,4 @@
-# Case 3: eBPF Verifier Pruning — CVE-2022-23222 → CVE-2023-2163
+# Case 3: eBPF Verifier Pruning -- CVE-2022-23222 -> CVE-2023-2163
 
 ## Family: Predictive Oracle
 
@@ -17,7 +17,7 @@ The fix addressed pointer types but not the state comparison logic.
 
 ## Bypass: CVE-2023-2163
 - **Date**: April 2023
-- **Type**: Verifier state pruning bypass → OOB R/W
+- **Type**: Verifier state pruning bypass -> OOB R/W
 - **Fixed in**: kernel 6.2.15 / 6.3.2
 
 ## Framework Pattern: Adjacent Verifier Domain

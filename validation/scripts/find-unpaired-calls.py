@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""find-unpaired-calls.py — find PATTERN_A calls not paired with PATTERN_B
+"""find-unpaired-calls.py -- find PATTERN_A calls not paired with PATTERN_B
 in the same function body. Uses brace counting for function boundaries.
 
 Usage:

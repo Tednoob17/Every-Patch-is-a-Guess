@@ -1,4 +1,4 @@
-# Case 6: io_uring Buffer Registration — CVE-2023-2598 → CVE-2024-0582
+# Case 6: io_uring Buffer Registration -- CVE-2023-2598 -> CVE-2024-0582
 
 ## Family: Concurrent Proxy (+ Logical Engine)
 

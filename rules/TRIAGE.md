@@ -10,7 +10,7 @@ Score each candidate 0-10:
 | Factor | +1 if | +2 if |
 |--------|-------|-------|
 | **CVE history** | Subsystem had kernel CVE in last 2 years | Subsystem had CVE matching same family |
-| **Code churn** | >20 commits/month in subsystem | >50 commits/month |
+| **Code churn** | > 20 commits/month in subsystem | >50 commits/month |
 | **Patch age** | Fix is in last 3 releases | Fix is in last release |
 | **Twin distance** | Similar function in same file | Twin is in *different* file (harder to notice) |
 | **Tool severity** | semgrep severity=WARNING | semgrep severity=ERROR |

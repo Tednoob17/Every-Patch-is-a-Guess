@@ -1,4 +1,4 @@
-# Case 2: eBPF ALU32 Bounds — CVE-2020-27194 → CVE-2021-3490
+# Case 2: eBPF ALU32 Bounds -- CVE-2020-27194 -> CVE-2021-3490
 
 ## Family: Predictive Oracle
 
@@ -12,9 +12,9 @@
 
 ## Blind Spot
 Three functions were introduced together by commit 3f50f132d840:
-- scalar32_min_max_or() — patched
-- scalar32_min_max_and() — NOT patched
-- scalar32_min_max_xor() — NOT patched
+- scalar32_min_max_or() -- patched
+- scalar32_min_max_and() -- NOT patched
+- scalar32_min_max_xor() -- NOT patched
 
 ## Bypass: CVE-2021-3490
 - **Date**: May 2021

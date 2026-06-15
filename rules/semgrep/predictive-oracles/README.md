@@ -35,3 +35,4 @@ weggli 'if (!reg->precise) { return true; }' kernel/bpf/verifier.c
 
 # Check all JIT backends for this instruction
 semgrep --pattern 'case BPF_ALU | BPF_$OP' arch/*/net/
+```

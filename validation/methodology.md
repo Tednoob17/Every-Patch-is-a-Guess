@@ -1,6 +1,6 @@
 # Full Methodology: Differential Trust Analysis
 
-## Step 1 — Target Profiling
+## Step 1 -- Target Profiling
 
 Classify the component by answering three diagnostic questions:
 
@@ -29,7 +29,7 @@ When multiple families apply, select the one whose characteristic failure best e
 - Components: io_uring, vhost, GPU command submission, AF_XDP
 - Patterns: Shared memory rings, zero-copy, fast-path optimizations
 
-## Step 2 — Assumption Extraction
+## Step 2 -- Assumption Extraction
 
 Read the patch diff and extract the developer's implicit invariant:
 
@@ -64,12 +64,12 @@ grep "^+" fix.patch | grep "if\|lock\|atomic\|spin_lock\|mutex"
 - "Hardening one resource mechanism protects all parallel mechanisms"
 - "A single read of shared memory is sufficient"
 
-## Step 3 — Assumption Violation Search
+## Step 3 -- Assumption Violation Search
 
 ### For Logical Engines
 
 ```bash
-# Find all deactivation functions — were they all patched?
+# Find all deactivation functions -- were they all patched?
 semgrep --pattern 'nft_setelem_$VERB($NET, $SET, $ELEM)' \
     net/netfilter/nf_tables_api.c
 
@@ -95,7 +95,7 @@ semgrep --config semgrep-rules/predictive-oracles/imprecise-offset.yml
 # List all ALU32 helper functions
 ctags -R kernel/bpf/ && grep 'scalar32_' tags
 
-# Compare verifier passes — type tracking vs. state pruning
+# Compare verifier passes -- type tracking vs. state pruning
 git log --all --grep="verifier\|bpf" -- kernel/bpf/verifier.c
 ```
 
@@ -117,7 +117,7 @@ ctags -R io_uring/ && grep 'io_cancel\|io_kill\|io_req_complete' tags
 semgrep --config semgrep-rules/concurrent-proxies/multiple-reads.yml
 ```
 
-## Step 4 — Primitive Reconstruction
+## Step 4 -- Primitive Reconstruction
 
 Transform the assumption violation into a usable exploitation primitive:
 
@@ -132,8 +132,8 @@ Transform the assumption violation into a usable exploitation primitive:
 
 ## The Hunting Checklist
 
-1. **What family is this?** — Classify before hunting
-2. **What are the nominal and exceptional paths?** — Focus on abort/cancel/cleanup
-3. **What does each function assume about its input?** — Read the first 10 lines
-4. **Is the fix symmetric?** — Find all structural twins
-5. **What changed recently for performance?** — New optimizations removed barriers
+1. **What family is this?** -- Classify before hunting
+2. **What are the nominal and exceptional paths?** -- Focus on abort/cancel/cleanup
+3. **What does each function assume about its input?** -- Read the first 10 lines
+4. **Is the fix symmetric?** -- Find all structural twins
+5. **What changed recently for performance?** -- New optimizations removed barriers

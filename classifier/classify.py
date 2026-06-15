@@ -91,7 +91,7 @@ def main():
                 scores = classify_string(text, indicators)
                 predicted, conf = decide(scores, args.threshold)
                 ground = row["family"]
-                ok = "✓" if predicted == ground else "✗"
+                ok = "OK" if predicted == ground else "KO"
                 print(
                     f"{row['CVE']:20s} {predicted:25s} {conf:.2f}     {ok}"
                 )
