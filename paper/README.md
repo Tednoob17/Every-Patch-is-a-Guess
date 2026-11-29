@@ -1,4 +1,4 @@
 # Paper
 
-`the-art-of-bypassing-cve-fixes.txt` -- Phrack submission.
+`every-patch-is-a-guess.txt` -- Phrack submission.
 
