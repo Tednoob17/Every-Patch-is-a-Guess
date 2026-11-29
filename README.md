@@ -1,4 +1,4 @@
-# The Art of Bypassing CVE Fixes
+# Every Patch is a Guess
 
 Companion repository for the Phrack paper by Ted "Tedsig42" Kouhouenou.
 
