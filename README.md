@@ -71,6 +71,4 @@ ctags -R path/to/linux-source/net/netfilter/ && grep 'nft_setelem_' tags
 python3 patch-gap/scripts/track_backport_delay.py --all
 ```
 
-## Paper
 
-`paper/the-art-of-bypassing-cve-fixes.txt`
